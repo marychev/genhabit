@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>GenHabit — вход</title>
+  <link rel="stylesheet" href="app.css" />
+  <style>
+    .auth-hero { text-align: center; margin-top: 40px; }
+    .auth-hero .logo {
+      width: 64px; height: 64px; margin: 0 auto 16px;
+      border-radius: 20px; background: var(--accent-weak); border: 2px solid var(--accent);
+      display: grid; place-content: center; color: var(--accent);
+    }
+    .auth-hero .logo svg { width: 32px; height: 32px; }
+    .auth-hero h1 { margin: 0; font-size: 24px; font-weight: 700; }
+    .auth-hero p { margin: 6px 0 0; font-size: 14px; color: var(--ink-soft); }
+
+    .auth-form { margin-top: 32px; display: flex; flex-direction: column; gap: 16px; }
+    .forgot { text-align: right; font-size: 13px; }
+    .forgot a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <div class="auth-hero">
+      <div class="logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6"/>
+        </svg>
+      </div>
+      <h1>С возвращением</h1>
+      <p>Войдите, чтобы продолжить прогресс</p>
+    </div>
+
+    <form class="auth-form" onsubmit="location.href='index.html';return false;">
+      <div class="field">
+        <label for="email">Почта</label>
+        <input class="input" id="email" type="email" placeholder="you@example.com" autocomplete="email" required />
+      </div>
+      <div class="field">
+        <label for="pass">Пароль</label>
+        <input class="input" id="pass" type="password" placeholder="••••••••" autocomplete="current-password" required />
+      </div>
+      <div class="forgot"><a href="#">Забыли пароль?</a></div>
+      <button class="btn btn-primary btn-lg" type="submit">Войти</button>
+    </form>
+
+    <p class="form-foot">Нет аккаунта? <a href="register.html">Регистрация</a></p>
+  </main>
+</body>
+</html>

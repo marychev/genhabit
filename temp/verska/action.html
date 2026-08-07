@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>GenHabit — действие</title>
+  <link rel="stylesheet" href="app.css" />
+  <style>
+    /* круг с "крестиком" совершённого действия */
+    .timer.done { border-color: var(--danger); }
+    .timer .mark {
+      width: 40px; height: 40px; margin-bottom: 8px;
+      color: var(--danger);
+    }
+    .timer .mark svg { width: 100%; height: 100%; }
+    .timer .date { font-size: 13px; color: var(--ink-soft); margin-top: 8px; }
+
+    .details { margin-top: 28px; }
+    .kv { display: flex; justify-content: space-between; gap: 12px; padding: 14px 4px; border-bottom: 1px solid var(--line); }
+    .kv:last-child { border-bottom: 0; }
+    .kv .k { color: var(--ink-soft); font-size: 14px; }
+    .kv .v { font-weight: 600; font-variant-numeric: tabular-nums; }
+    .kv .v.accent { color: var(--accent); }
+
+    .note { margin-top: 16px; font-size: 14px; color: var(--ink-soft); }
+    .note b { color: var(--ink); font-weight: 600; }
+
+    .actions { margin-top: 28px; }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <a class="icon-btn" href="history.html" aria-label="Назад">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      </a>
+      <div class="topbar-title">Действие</div>
+      <span style="width:44px"></span>
+    </header>
+
+    <!-- круг с меткой совершённого действия -->
+    <section class="timer-wrap">
+      <div class="timer done">
+        <div class="mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </div>
+        <div class="time">13:40</div>
+        <div class="date">7 августа, чт</div>
+      </div>
+    </section>
+
+    <!-- детали -->
+    <section class="details panel">
+      <div class="kv"><span class="k">Совершено в</span><span class="v">13:40</span></div>
+      <div class="kv"><span class="k">С прошлого раза прошло</span><span class="v accent">2 ч 20 мин</span></div>
+      <div class="kv"><span class="k">Минимальный промежуток</span><span class="v">1 час</span></div>
+      <div class="kv"><span class="k">Уровень</span><span class="v">1</span></div>
+      <div class="kv"><span class="k">Порядковый за день</span><span class="v">6-е</span></div>
+    </section>
+
+    <p class="note"><b>Триггер:</b> после обеда, кофе.</p>
+
+    <section class="actions stack">
+      <a class="btn btn-ghost" href="history.html">Вернуться к истории</a>
+      <button class="btn btn-danger" type="button">Удалить отметку</button>
+    </section>
+  </main>
+</body>
+</html>

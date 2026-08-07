@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>GenHabit — регистрация</title>
+  <link rel="stylesheet" href="app.css" />
+  <style>
+    .auth-hero { text-align: center; margin-top: 40px; }
+    .auth-hero .logo {
+      width: 64px; height: 64px; margin: 0 auto 16px;
+      border-radius: 20px; background: var(--accent-weak); border: 2px solid var(--accent);
+      display: grid; place-content: center; color: var(--accent);
+    }
+    .auth-hero .logo svg { width: 32px; height: 32px; }
+    .auth-hero h1 { margin: 0; font-size: 24px; font-weight: 700; }
+    .auth-hero p { margin: 6px 0 0; font-size: 14px; color: var(--ink-soft); }
+
+    .auth-form { margin-top: 32px; display: flex; flex-direction: column; gap: 16px; }
+    .agree { font-size: 12px; color: var(--ink-soft); text-align: center; }
+    .agree a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <div class="auth-hero">
+      <div class="logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6"/>
+        </svg>
+      </div>
+      <h1>Создать аккаунт</h1>
+      <p>Начните бросать курить с GenHabit</p>
+    </div>
+
+    <form class="auth-form" onsubmit="location.href='welcome.html';return false;">
+      <div class="field">
+        <label for="name">Имя</label>
+        <input class="input" id="name" type="text" placeholder="Как к вам обращаться" autocomplete="name" />
+      </div>
+      <div class="field">
+        <label for="email">Почта</label>
+        <input class="input" id="email" type="email" placeholder="you@example.com" autocomplete="email" required />
+      </div>
+      <div class="field">
+        <label for="pass">Пароль</label>
+        <input class="input" id="pass" type="password" placeholder="Минимум 6 символов" autocomplete="new-password" required />
+        <span class="hint">Не короче 6 символов.</span>
+      </div>
+      <button class="btn btn-primary btn-lg" type="submit">Зарегистрироваться</button>
+      <p class="agree">Продолжая, вы принимаете <a href="#">условия</a> и <a href="#">политику конфиденциальности</a>.</p>
+    </form>
+
+    <p class="form-foot">Уже есть аккаунт? <a href="login.html">Войти</a></p>
+  </main>
+</body>
+</html>

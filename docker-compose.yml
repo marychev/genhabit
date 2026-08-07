@@ -1,0 +1,35 @@
+# GenHabit — оркестрация сервисов.
+# Фронтенд (Vite/React) + бэкенд (Go). Позже добавим admin/ и БД.
+
+services:
+  front:
+    build: ./front
+    container_name: genhabit-front
+    ports:
+      - "5173:5173"
+    volumes:
+      # монтируем исходники для hot-reload...
+      - ./front:/app
+      # ...но node_modules берём из образа, а не с хоста
+      - /app/node_modules
+    environment:
+      # адрес бэкенда для запросов из браузера
+      - VITE_API_URL=http://localhost:8080
+      # polling для hot-reload: нужен под Docker Desktop (WSL2), под нативным
+      # Docker Engine в WSL можно поставить false — см. vite.config.ts.
+      - WATCH_POLLING=false
+    command: npm run dev
+    depends_on:
+      - back
+
+  back:
+    build: ./back
+    container_name: genhabit-back
+    ports:
+      - "8080:8080"
+    volumes:
+      # монтируем исходники — при перезапуске подхватит изменения
+      - ./back:/app
+    environment:
+      - PORT=8080
+    command: go run ./cmd/server

@@ -1,0 +1,48 @@
+/* Приветственная страница — портировано из temp/verska/welcome.html */
+
+.welcome .hero { text-align: center; margin-top: 40px; }
+
+.welcome .logo {
+  width: 88px; height: 88px; margin: 0 auto 20px;
+  border-radius: 28px; background: var(--accent-weak);
+  border: 2px solid var(--accent);
+  display: grid; place-content: center;
+  color: var(--accent);
+}
+.welcome .logo svg { width: 44px; height: 44px; }
+
+.welcome .hero h1 { margin: 0; font-size: 30px; font-weight: 700; letter-spacing: .3px; }
+.welcome .hero .tagline { margin: 10px 0 0; font-size: 16px; color: var(--ink-soft); }
+
+.welcome .about { margin-top: 24px; }
+.welcome .about p {
+  margin: 0; padding: 12px 0;
+  font-size: 15px; color: var(--ink);
+}
+.welcome .about p b { color: var(--accent); font-weight: 600; }
+
+.welcome .steps { margin-top: 36px; display: flex; flex-direction: column; gap: 14px; }
+.welcome .step { display: flex; gap: 14px; align-items: flex-start; }
+.welcome .step .n {
+  width: 30px; height: 30px; flex: none;
+  border-radius: 50%; background: var(--accent); color: #fff;
+  display: grid; place-content: center; font-weight: 600; font-size: 14px;
+}
+.welcome .step .t { font-size: 15px; padding-top: 3px; }
+.welcome .step .t b { font-weight: 600; }
+.welcome .step .t span { color: var(--ink-soft); }
+
+.welcome .actions { margin-top: auto; padding-top: 32px; }
+.welcome .actions .btn + .btn { margin-top: 12px; }
+
+/* индикатор связи с сервером */
+.welcome .server-status {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  margin-top: 16px; font-size: 13px; color: var(--ink-soft);
+}
+.welcome .server-status .dot {
+  width: 8px; height: 8px; border-radius: 50%; background: var(--dot-empty);
+}
+.welcome .server-status--online .dot { background: var(--accent); }
+.welcome .server-status--offline .dot { background: var(--danger); }
+.welcome .server-status--offline { color: var(--danger); }

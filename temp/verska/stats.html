@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>GenHabit — статистика</title>
+  <link rel="stylesheet" href="app.css" />
+  <style>
+    /* прогресс до следующего уровня */
+    .progress { margin-top: 12px; }
+    .progress .bar { height: 10px; background: var(--dot-empty); border-radius: 999px; overflow: hidden; }
+    .progress .bar > i { display: block; height: 100%; background: var(--accent); border-radius: 999px; }
+    .progress .cap { display: flex; justify-content: space-between; margin-top: 8px; font-size: 13px; color: var(--ink-soft); }
+
+    /* мини бар-чарт: отметок за день (одна серия) */
+    .chart { margin-top: 8px; }
+    .chart .plot {
+      display: flex; align-items: flex-end; gap: 10px;
+      height: 160px; padding-top: 18px;   /* место под подпись максимума */
+    }
+    .col { flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; }
+    .col .bar {
+      width: 100%;
+      background: var(--accent);
+      border-radius: 4px 4px 0 0;   /* скруглённый верх, приклеен к базовой линии */
+      transition: filter .12s;
+      position: relative;
+    }
+    .col:hover .bar { filter: brightness(.92); }
+    .col .val {
+      position: absolute; top: -18px; left: 50%; transform: translateX(-50%);
+      font-size: 12px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums;
+    }
+    .col .day { margin-top: 8px; font-size: 12px; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+    .chart .axis { border-top: 1px solid var(--line); margin-top: 0; }
+    .chart .legend-note { margin-top: 12px; font-size: 12px; color: var(--ink-soft); text-align: center; }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <a class="icon-btn" href="index.html" aria-label="Назад">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      </a>
+      <div class="topbar-title">Статистика</div>
+      <a class="icon-btn hamburger" href="menu.html" aria-label="Меню"><span></span><span></span><span></span></a>
+    </header>
+
+    <!-- KPI-плитки -->
+    <div class="tiles mt-24">
+      <div class="tile"><div class="tile-val">6</div><div class="tile-label">Сегодня отметок</div></div>
+      <div class="tile"><div class="tile-val">71</div><div class="tile-label">За неделю</div></div>
+      <div class="tile"><div class="tile-val accent">1 ч 58 м</div><div class="tile-label">Средний промежуток</div></div>
+      <div class="tile"><div class="tile-val accent">−28%</div><div class="tile-label">К прошлой неделе</div></div>
+    </div>
+
+    <!-- Прогресс уровня -->
+    <div class="section-title">УРОВЕНЬ 1 → 2</div>
+    <div class="panel progress">
+      <div class="bar"><i style="width:64%"></i></div>
+      <div class="cap"><span>Осталось держаться 3 дня</span><span>64%</span></div>
+    </div>
+
+    <!-- График по дням -->
+    <div class="section-title">ОТМЕТОК ЗА ДЕНЬ · 7 ДНЕЙ</div>
+    <div class="panel chart">
+      <div class="plot" id="plot"></div>
+      <div class="axis"></div>
+      <div class="legend-note">Чем ниже столбец — тем меньше сигарет. Идём вниз 👇</div>
+    </div>
+  </main>
+
+  <script>
+    // Одна серия: количество отметок по дням (демо — нисходящий тренд)
+    (function () {
+      var data = [
+        { day: '01.08', n: 14 },
+        { day: '02.08', n: 12 },
+        { day: '03.08', n: 13 },
+        { day: '04.08', n: 10 },
+        { day: '05.08', n: 9  },
+        { day: '06.08', n: 8  },
+        { day: '07.08', n: 6  }
+      ];
+      var max = Math.max.apply(null, data.map(function (d) { return d.n; }));
+      var todayIdx = data.length - 1;
+
+      var html = data.map(function (d, i) {
+        var h = Math.round((d.n / max) * 100);
+        // выборочные подписи: максимум и сегодня
+        var showVal = (d.n === max) || (i === todayIdx);
+        var val = showVal ? '<span class="val">' + d.n + '</span>' : '';
+        return '<div class="col" title="' + d.day + ' — ' + d.n + ' отметок">' +
+                 '<div class="bar" style="height:' + h + '%">' + val + '</div>' +
+                 '<div class="day">' + d.day.slice(0, 2) + '</div>' +
+               '</div>';
+      }).join('');
+      document.getElementById('plot').innerHTML = html;
+    })();
+  </script>
+</body>
+</html>

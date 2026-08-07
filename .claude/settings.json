@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir -p \"//wsl.localhost/Ubuntu/home/GenHabit/.workspace\")",
+      "Read(///wsl.localhost/Ubuntu/home/**)",
+      "Bash(find back *)",
+      "Bash(wsl.exe -d Ubuntu -e bash -lc 'command -v docker && docker --version; echo \"---\"; command -v docker-compose; docker compose version 2>&1 | head -1; echo \"---info---\"; docker info --format \"{{.ServerVersion}}\" 2>&1 | head -3')"
+    ]
+  }
+}

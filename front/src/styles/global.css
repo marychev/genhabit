@@ -1,0 +1,64 @@
+/* ============================================================
+   GenHabit — общий стиль (минималистичный медицинский UI)
+   Токены и базовые компоненты, портировано из temp/verska/app.css
+   ============================================================ */
+
+:root {
+  --bg:         #f5f7f8;   /* фон приложения */
+  --surface:    #ffffff;   /* карточки */
+  --ink:        #1f2a30;   /* основной текст */
+  --ink-soft:   #6b7a82;   /* вторичный текст */
+  --line:       #e3e9ec;   /* границы */
+  --accent:     #2f9e8f;   /* спокойный teal-акцент */
+  --accent-weak:#eaf4f2;
+  --danger:     #e5484d;
+  --danger-weak:#fdecec;
+  --dot-empty:  #d5dde1;
+
+  --radius:     16px;
+  --radius-sm:  12px;
+  --shadow:     0 1px 2px rgba(31,42,48,.04), 0 4px 16px rgba(31,42,48,.04);
+  --shadow-lg:  0 6px 22px rgba(31,42,48,.14);
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; }
+
+/* --- Каркас экрана --- */
+.app {
+  max-width: 640px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 16px 20px 32px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* --- Кнопки --- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%;
+  padding: 15px 18px;
+  border-radius: var(--radius-sm);
+  font-size: 16px; font-weight: 600;
+  cursor: pointer; text-decoration: none;
+  border: 1px solid transparent;
+  transition: background .15s, border-color .15s, transform .1s;
+}
+.btn:active { transform: translateY(1px); }
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover { background: #2b8e80; }
+.btn-ghost { background: var(--surface); color: var(--ink); border-color: var(--line); }
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+.btn-lg { padding: 18px; font-size: 17px; }

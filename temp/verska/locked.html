@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>GenHabit — рано ставить крестик</title>
+  <link rel="stylesheet" href="app.css" />
+  <style>
+    .timer.locked { border-color: var(--danger); background: var(--danger-weak); }
+    .timer.locked .time { color: var(--danger); }
+    .timer.locked .lock { width: 26px; height: 26px; color: var(--danger); margin-bottom: 6px; }
+
+    .hint { text-align: center; font-size: 15px; color: var(--ink-soft); margin-top: 24px; }
+    .hint b { color: var(--ink); }
+
+    .btn[disabled] { opacity: .5; cursor: not-allowed; }
+    .actions { margin-top: 24px; }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="last-time">Прошлый раз в: <b>13:40</b></div>
+      <a class="icon-btn hamburger" href="menu.html" aria-label="Меню"><span></span><span></span><span></span></a>
+    </header>
+
+    <section class="level">
+      <h1>Уровень: 1</h1>
+      <p>Минимальный промежуток 1 час</p>
+    </section>
+
+    <!-- круг: сколько ещё ждать -->
+    <section class="timer-wrap">
+      <div class="timer locked">
+        <div class="lock">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        </div>
+        <div class="time" id="left">36:12</div>
+        <div class="caption">до следующей отметки</div>
+      </div>
+    </section>
+
+    <p class="hint">Промежуток ещё не прошёл.<br />Осталось подождать — <b id="human">36 минут</b>. Может, обойдётся?</p>
+
+    <section class="actions stack">
+      <button class="btn btn-primary" type="button" disabled>Поставить крестик</button>
+      <a class="btn btn-ghost" href="stats.html">Отвлечься — открыть прогресс</a>
+    </section>
+  </main>
+
+  <script>
+    // Обратный отсчёт до разблокировки (демо — 36:12)
+    (function () {
+      var total = 36 * 60 + 12;
+      var left = document.getElementById('left');
+      var human = document.getElementById('human');
+      var btn = document.querySelector('.btn-primary');
+
+      function plural(n, f) {
+        var a = n % 10, b = n % 100;
+        if (a === 1 && b !== 11) return f[0];
+        if (a >= 2 && a <= 4 && (b < 10 || b >= 20)) return f[1];
+        return f[2];
+      }
+      function render() {
+        var m = Math.floor(total / 60), s = total % 60;
+        left.textContent = String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+        human.textContent = m + ' ' + plural(m, ['минута', 'минуты', 'минут']);
+      }
+      render();
+      var id = setInterval(function () {
+        if (total > 0) { total--; render(); }
+        else {
+          clearInterval(id);
+          document.querySelector('.timer').classList.remove('locked');
+          btn.disabled = false;
+          human.textContent = 'уже можно';
+        }
+      }, 1000);
+    })();
+  </script>
+</body>
+</html>
