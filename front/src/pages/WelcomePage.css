@@ -24,15 +24,3 @@
 
 .welcome .actions { margin-top: auto; padding-top: 32px; }
 .welcome .actions .btn + .btn { margin-top: 12px; }
-
-/* индикатор связи с сервером */
-.welcome .server-status {
-  display: flex; align-items: center; justify-content: center; gap: 8px;
-  margin-top: 16px; font-size: 13px; color: var(--ink-soft);
-}
-.welcome .server-status .dot {
-  width: 8px; height: 8px; border-radius: 50%; background: var(--dot-empty);
-}
-.welcome .server-status--online .dot { background: var(--accent); }
-.welcome .server-status--offline .dot { background: var(--danger); }
-.welcome .server-status--offline { color: var(--danger); }

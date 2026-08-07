@@ -15,6 +15,11 @@ up:
 up-d:
 	$(COMPOSE) up --build -d
 
+## back: поднять фронт + запаркованный бэкенд (Go/SQLite), для работы с синхронизацией
+.PHONY: back
+back:
+	$(COMPOSE) --profile backend up --build
+
 ## down: остановить и удалить контейнеры
 .PHONY: down
 down:

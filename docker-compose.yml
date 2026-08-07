@@ -1,5 +1,7 @@
 # GenHabit — оркестрация сервисов.
-# Фронтенд (Vite/React) + бэкенд (Go). Позже добавим admin/ и БД.
+# Сейчас приложение офлайн-first: `docker compose up` поднимает только фронт.
+# Бэкенд (Go/SQLite) запаркован под профилем `backend` — вернём под синхронизацию:
+#   docker compose --profile backend up   (или `make back`)
 
 services:
   front:
@@ -13,18 +15,16 @@ services:
       # ...но node_modules берём из образа, а не с хоста
       - /app/node_modules
     environment:
-      # адрес бэкенда для запросов из браузера
-      - VITE_API_URL=http://localhost:8080
       # polling для hot-reload: нужен под Docker Desktop (WSL2), под нативным
       # Docker Engine в WSL можно поставить false — см. vite.config.ts.
       - WATCH_POLLING=false
     command: npm run dev
-    depends_on:
-      - back
 
   back:
     build: ./back
     container_name: genhabit-back
+    # запаркован: стартует только с профилем backend, не при обычном up
+    profiles: ["backend"]
     ports:
       - "8080:8080"
     volumes:

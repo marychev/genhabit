@@ -1,12 +1,5 @@
 import { Screen, Logo, Button } from '../components'
-import { useHealth, type ServerStatus } from '../hooks/useHealth'
 import './WelcomePage.css'
-
-const SERVER_LABEL: Record<ServerStatus, string> = {
-  checking: 'Соединение с сервером…',
-  online: 'Сервер на связи',
-  offline: 'Сервер недоступен',
-}
 
 const STEPS = [
   {
@@ -28,8 +21,6 @@ const STEPS = [
 ]
 
 export default function WelcomePage() {
-  const server = useHealth()
-
   return (
     <Screen className="welcome">
       <section className="hero">
@@ -65,10 +56,6 @@ export default function WelcomePage() {
         <Button to="/app" variant="primary" size="lg">
           Начать
         </Button>
-        <div className={`server-status server-status--${server}`}>
-          <span className="dot" />
-          {SERVER_LABEL[server]}
-        </div>
       </section>
     </Screen>
   )

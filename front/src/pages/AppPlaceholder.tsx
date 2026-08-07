@@ -1,17 +1,27 @@
 import { Screen, Button } from '../components'
+import { useEvents } from '../hooks/useEvents'
 
-// Временная заглушка главного экрана. Следующий шаг — портировать
-// temp/verska/index.html (уровень, таймер, карточки).
+// Минимальный офлайн-трекер: кнопка-«крестик» пишет в localStorage,
+// счётчик и время последней отметки переживают перезагрузку.
+// Полноценный главный экран (уровень, таймер, карточки) — следующий шаг.
 export default function AppPlaceholder() {
+  const { events, add } = useEvents()
+  const last = events.length ? new Date(events[events.length - 1].createdAt) : null
+
   return (
-    <Screen style={{ justifyContent: 'center', textAlign: 'center', gap: 16 }}>
-      <h1 style={{ margin: 0, fontSize: 22 }}>Главный экран — скоро</h1>
+    <Screen style={{ justifyContent: 'center', textAlign: 'center', gap: 24 }}>
+      <div>
+        <div style={{ fontSize: 56, fontWeight: 600, lineHeight: 1 }}>{events.length}</div>
+        <div style={{ color: 'var(--ink-soft)', marginTop: 6 }}>отметок всего</div>
+      </div>
+
       <p style={{ margin: 0, color: 'var(--ink-soft)' }}>
-        Здесь будет уровень, таймер и карточки.
+        {last ? `Последняя: ${last.toLocaleString('ru-RU')}` : 'Пока нет отметок'}
       </p>
-      <div style={{ maxWidth: 240, margin: '8px auto 0', width: '100%' }}>
-        <Button to="/" variant="ghost">
-          На приветственный экран
+
+      <div style={{ maxWidth: 280, margin: '0 auto', width: '100%' }}>
+        <Button size="lg" onClick={() => void add()}>
+          Отметить
         </Button>
       </div>
     </Screen>
