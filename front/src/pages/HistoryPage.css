@@ -1,0 +1,91 @@
+/* Страница истории — портировано из temp/verska/history.html.
+   Пустое состояние: серые точки; прошедшие часы — зелёные (past). */
+
+/* Верхняя панель: «Прошлый раз в» + меню */
+.history .topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; min-height: 44px;
+}
+.history .last-time { font-size: 14px; color: var(--ink-soft); }
+.history .last-time b { color: var(--ink); font-weight: 600; }
+.history .icon-btn {
+  width: 44px; height: 44px;
+  border: 1px solid var(--line); background: var(--surface);
+  border-radius: var(--radius-sm);
+  display: grid; place-content: center; gap: 4px;
+  cursor: pointer; padding: 0; color: var(--ink);
+}
+.history .icon-btn:active { background: var(--bg); }
+.history .icon-btn.hamburger span {
+  display: block; width: 20px; height: 2px; background: var(--ink); border-radius: 2px;
+}
+
+/* Заголовок уровня — по центру */
+.history .level { text-align: center; margin-top: 24px; }
+.history .level h1 { margin: 0; font-size: 24px; font-weight: 600; letter-spacing: .2px; }
+.history .level p { margin: 6px 0 0; font-size: 14px; color: var(--ink-soft); }
+
+/* Легенда часов */
+.history .list-head {
+  display: flex; align-items: center; gap: 12px;
+  margin: 20px 2px 8px;
+  font-size: 11px; color: var(--ink-soft);
+}
+.history .list-head .date-col { width: 44px; flex: none; }
+.history .list-head .hours-col { flex: 1; display: flex; justify-content: space-between; }
+
+/* Скроллируемая карточка со списком дней */
+.history .days {
+  height: 60vh; max-height: 560px;
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 6px;
+  -webkit-overflow-scrolling: touch;
+}
+.history .days::-webkit-scrollbar { width: 8px; }
+.history .days::-webkit-scrollbar-thumb { background: var(--line); border-radius: 8px; }
+
+/* Разделение по неделям + «липкий» заголовок недели */
+.history .week + .week { margin-top: 10px; padding-top: 6px; border-top: 6px solid var(--bg); }
+.history .week-head {
+  position: sticky; top: 0;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 8px 8px 6px;
+  background: var(--surface);
+  font-size: 12px; color: var(--ink-soft); letter-spacing: .3px;
+}
+.history .week-head .wk { font-weight: 600; color: var(--ink); }
+.history .week-head .range { font-variant-numeric: tabular-nums; }
+
+.history .day {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 8px;
+  border-radius: var(--radius-sm);
+}
+.history .day + .day { border-top: 1px solid var(--line); }
+
+.history .date {
+  width: 44px; flex: none;
+  font-size: 14px; font-variant-numeric: tabular-nums;
+  color: var(--ink); font-weight: 600;
+}
+.history .date.today { color: var(--accent); }
+
+/* Дорожка из 24 точек: соединительная линия — псевдоэлемент, точки поверх неё */
+.history .track {
+  flex: 1; display: flex; align-items: center; justify-content: space-between;
+  min-width: 0; position: relative;
+}
+.history .track::before {
+  content: ''; position: absolute; left: 0; right: 0; top: 50%;
+  height: 1px; background: var(--line);
+}
+.history .hour {
+  position: relative; /* поверх линии */
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--dot-empty); flex: none;
+}
+.history .hour.past { background: var(--accent); box-shadow: 0 0 0 2px var(--accent-weak); }

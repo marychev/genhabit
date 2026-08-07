@@ -3,6 +3,7 @@ import ReactDOM from 'react-dom/client'
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import WelcomePage from './pages/WelcomePage'
 import AppPlaceholder from './pages/AppPlaceholder'
+import HistoryPage from './pages/HistoryPage'
 import './styles/global.css'
 
 // Личное офлайн-приложение: без аккаунтов. Экраны входа/регистрации
@@ -13,6 +14,7 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
       <Routes>
         <Route path="/" element={<WelcomePage />} />
         <Route path="/app" element={<AppPlaceholder />} />
+        <Route path="/history" element={<HistoryPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>

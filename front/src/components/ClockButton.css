@@ -1,0 +1,21 @@
+/* Круглая кнопка-часы, зафиксирована снизу-справа внутри колонки (max 640px). */
+.clock-btn {
+  position: fixed;
+  bottom: 50px; /* приподнята — кнопка чуть заезжает на список */
+  right: max(20px, calc(50% - 320px + 20px));
+  z-index: 10;
+  width: 116px; height: 116px;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  background: var(--surface);
+  display: grid; place-content: center;
+  box-shadow: var(--shadow-lg);
+  text-decoration: none; color: var(--ink);
+  transition: border-color .15s, transform .1s;
+}
+.clock-btn:hover { border-color: var(--accent); }
+.clock-btn:active { transform: scale(.96); }
+.clock-btn__time {
+  font-size: 28px; font-weight: 300;
+  font-variant-numeric: tabular-nums; letter-spacing: .5px;
+}

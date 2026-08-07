@@ -21,5 +21,8 @@ export function useEvents() {
     return event
   }, [])
 
-  return { events, add }
+  // Последняя отметка — считаем в одном месте (нужна и для истории, и для трекера).
+  const lastEvent = events.length ? events[events.length - 1] : null
+
+  return { events, add, lastEvent }
 }

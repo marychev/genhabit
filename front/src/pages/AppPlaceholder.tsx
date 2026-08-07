@@ -5,8 +5,8 @@ import { useEvents } from '../hooks/useEvents'
 // счётчик и время последней отметки переживают перезагрузку.
 // Полноценный главный экран (уровень, таймер, карточки) — следующий шаг.
 export default function AppPlaceholder() {
-  const { events, add } = useEvents()
-  const last = events.length ? new Date(events[events.length - 1].createdAt) : null
+  const { events, add, lastEvent } = useEvents()
+  const last = lastEvent ? new Date(lastEvent.createdAt) : null
 
   return (
     <Screen style={{ justifyContent: 'center', textAlign: 'center', gap: 24 }}>
