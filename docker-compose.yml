@@ -30,6 +30,9 @@ services:
     volumes:
       # монтируем исходники — при перезапуске подхватит изменения
       - ./back:/app
+      # файл SQLite вынесен в отдельный том, чтобы переживал пересборку
+      - ./back/data:/data
     environment:
       - PORT=8080
+      - DB_PATH=/data/genhabit.db
     command: go run ./cmd/server

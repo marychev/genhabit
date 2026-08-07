@@ -1,0 +1,13 @@
+/* Бейдж-логотип: скруглённый квадрат с листом. Два размера. */
+.logo-badge {
+  margin-inline: auto;
+  background: var(--accent-weak);
+  border: 2px solid var(--accent);
+  display: grid; place-content: center;
+  color: var(--accent);
+}
+.logo-badge--lg { width: 88px; height: 88px; border-radius: 28px; margin-bottom: 20px; }
+.logo-badge--lg svg { width: 44px; height: 44px; }
+
+.logo-badge--md { width: 64px; height: 64px; border-radius: 20px; margin-bottom: 16px; }
+.logo-badge--md svg { width: 32px; height: 32px; }

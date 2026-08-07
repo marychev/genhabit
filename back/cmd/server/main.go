@@ -6,10 +6,12 @@ import (
 	"net/http"
 	"os"
 	"os/signal"
+	"path/filepath"
 	"syscall"
 	"time"
 
 	"github.com/genhabit/back/internal/httpapi"
+	"github.com/genhabit/back/internal/storage"
 )
 
 func main() {
@@ -18,9 +20,25 @@ func main() {
 		port = "8080"
 	}
 
+	dbPath := os.Getenv("DB_PATH")
+	if dbPath == "" {
+		dbPath = "data/genhabit.db"
+	}
+	// каталог под файл базы должен существовать
+	if err := os.MkdirAll(filepath.Dir(dbPath), 0o755); err != nil {
+		log.Fatalf("создание каталога БД: %v", err)
+	}
+
+	store, err := storage.Open(dbPath)
+	if err != nil {
+		log.Fatalf("инициализация БД: %v", err)
+	}
+	defer store.Close()
+	log.Printf("база SQLite: %s", dbPath)
+
 	srv := &http.Server{
 		Addr:         ":" + port,
-		Handler:      httpapi.NewRouter(),
+		Handler:      httpapi.NewRouter(store),
 		ReadTimeout:  10 * time.Second,
 		WriteTimeout: 10 * time.Second,
 		IdleTimeout:  60 * time.Second,

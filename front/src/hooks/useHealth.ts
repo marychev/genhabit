@@ -3,23 +3,31 @@ import { getHealth } from '../api/client'
 
 export type ServerStatus = 'checking' | 'online' | 'offline'
 
-// Проверяет доступность бэкенда при монтировании.
-export function useHealth(): ServerStatus {
+// Следит за доступностью бэкенда: проверяет при монтировании и далее
+// раз в intervalMs, чтобы статус восстанавливался, когда сервер вернётся.
+export function useHealth(intervalMs = 20000): ServerStatus {
   const [status, setStatus] = useState<ServerStatus>('checking')
 
   useEffect(() => {
     let cancelled = false
-    getHealth()
-      .then(() => {
-        if (!cancelled) setStatus('online')
-      })
-      .catch(() => {
-        if (!cancelled) setStatus('offline')
-      })
+
+    const check = () => {
+      getHealth()
+        .then(() => {
+          if (!cancelled) setStatus('online')
+        })
+        .catch(() => {
+          if (!cancelled) setStatus('offline')
+        })
+    }
+
+    check()
+    const id = setInterval(check, intervalMs)
     return () => {
       cancelled = true
+      clearInterval(id)
     }
-  }, [])
+  }, [intervalMs])
 
   return status
 }

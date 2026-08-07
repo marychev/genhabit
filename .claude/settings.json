@@ -4,7 +4,13 @@
       "Bash(mkdir -p \"//wsl.localhost/Ubuntu/home/GenHabit/.workspace\")",
       "Read(///wsl.localhost/Ubuntu/home/**)",
       "Bash(find back *)",
-      "Bash(wsl.exe -d Ubuntu -e bash -lc 'command -v docker && docker --version; echo \"---\"; command -v docker-compose; docker compose version 2>&1 | head -1; echo \"---info---\"; docker info --format \"{{.ServerVersion}}\" 2>&1 | head -3')"
+      "Bash(wsl.exe -d Ubuntu -e bash -lc 'command -v docker && docker --version; echo \"---\"; command -v docker-compose; docker compose version 2>&1 | head -1; echo \"---info---\"; docker info --format \"{{.ServerVersion}}\" 2>&1 | head -3')",
+      "Bash(wsl.exe -d Ubuntu -e bash -lc 'cd /home/GenHabit/front *)",
+      "Bash(wsl.exe -d Ubuntu -e bash -lc 'command -v go && go version || echo \"no-go-in-ubuntu\"')",
+      "Bash(wsl.exe -d Ubuntu -e bash -lc 'cd /home/GenHabit/front/src/pages && rm -rf auth && echo \"removed:\" && ls -la')",
+      "Bash(wsl.exe -d Ubuntu -e bash -lc 'cd /home/GenHabit/front/src/components && rm -f TextField.tsx && echo \"components now:\" && ls')",
+      "Bash(wsl.exe -d Ubuntu -e bash -lc 'cd /home/GenHabit && timeout 420 docker run --rm -v \"$PWD/back\":/app -w /app golang:1.25-alpine sh -c \"go get modernc.org/sqlite@latest && go mod tidy && echo TIDY_OK\" 2>&1 | tail -15')",
+      "Bash(wsl.exe -d Ubuntu -e bash -lc 'cd /home/GenHabit *)"
     ]
   }
 }

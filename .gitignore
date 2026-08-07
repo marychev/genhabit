@@ -1,0 +1,61 @@
+# ============================================================
+# GenHabit — .gitignore
+# Стек: React/Vite/TS (front), TypeScript (admin), Go (back), Docker
+# ============================================================
+
+# --- Node / npm (front, admin) ---
+node_modules/
+.npm/
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+# lock-файлы КОММИТИМ (package-lock.json / yarn.lock) — не игнорируем
+
+# --- Vite / сборка фронта ---
+dist/
+dist-ssr/
+*.local
+.vite/
+
+# --- TypeScript ---
+*.tsbuildinfo
+
+# --- Go (back) ---
+# скомпилированные бинарники
+/back/server
+/back/bin/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+# тестовые артефакты
+*.test
+*.out
+# рабочие каталоги инструментов (напр. air)
+tmp/
+vendor/
+# локальная база SQLite (личное хранилище, не в репозиторий)
+/back/data/
+
+# --- Переменные окружения / секреты ---
+.env
+.env.*
+!.env.example
+
+# --- Логи ---
+*.log
+logs/
+
+# --- Редакторы / IDE ---
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.swp
+*~
+
+# --- ОС ---
+.DS_Store
+Thumbs.db
+desktop.ini

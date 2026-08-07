@@ -1,11 +1,10 @@
 # Dev-образ для бэкенда GenHabit (Go)
-FROM golang:1.23-alpine
+FROM golang:1.25-alpine
 
 WORKDIR /app
 
 # Сначала модули — слой кэшируется, пока go.mod/go.sum не меняются
-COPY go.mod ./
-# COPY go.sum ./   # появится, когда добавим зависимости
+COPY go.mod go.sum ./
 RUN go mod download
 
 COPY . .
