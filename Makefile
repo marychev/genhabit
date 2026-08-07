@@ -64,6 +64,11 @@ ps:
 clean:
 	$(COMPOSE) down -v
 
+## apk: собрать debug-APK для Android (Capacitor + Gradle в Docker) -> mobile/GenHabit-debug.apk
+.PHONY: apk
+apk:
+	bash mobile/build-apk.sh
+
 ## help: список команд
 .PHONY: help
 help:

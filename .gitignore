@@ -38,6 +38,13 @@ vendor/
 # локальная база SQLite (личное хранилище, не в репозиторий)
 /back/data/
 
+# --- Capacitor / Android ---
+# Сам нативный проект front/android/ КОММИТИМ (в нём кастомизации: иконка, манифест).
+# Его сборочные и сгенерированные файлы уже покрыты front/android/.gitignore
+# (build/, .gradle/, local.properties, app/src/main/assets/public, *.apk, *.dex …).
+# Здесь — только собранный APK, который кладём в mobile/.
+/mobile/*.apk
+
 # --- Переменные окружения / секреты ---
 .env
 .env.*
