@@ -66,7 +66,7 @@
   width: 7px; height: 7px; border-radius: 50%;
   background: var(--dot-empty); flex: none;
 }
-.history .hour--past { background: var(--accent); box-shadow: 0 0 0 2px var(--accent-weak); }
+.history .hour--past { background: var(--past); box-shadow: 0 0 0 2px var(--past-weak); }
 
 /* Отмеченный час — красный крестик поверх точки (две полоски крест-накрест) */
 .history .hour--marked { background: transparent; box-shadow: none; }

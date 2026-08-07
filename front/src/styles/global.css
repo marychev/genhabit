@@ -9,11 +9,16 @@
   --ink:        #1f2a30;   /* основной текст */
   --ink-soft:   #6b7a82;   /* вторичный текст */
   --line:       #e3e9ec;   /* границы */
-  --accent:     #2f9e8f;   /* спокойный teal-акцент */
-  --accent-weak:#eaf4f2;
+  --accent:      #9b78d9;  /* лавандовый акцент (ярче/светлее) */
+  --accent-weak: #f0eafb;  /* светлый тинт лаванды */
+  --accent-strong:#8259c9; /* тёмный лавандовый — hover */
+  --on-accent:   #fff;     /* текст/иконки на акценте */
+  --backdrop:    rgba(20, 30, 35, 0.45); /* затемнение под модалками/меню */
   --danger:     #e5484d;
   --danger-weak:#fdecec;
   --dot-empty:  #d5dde1;
+  --past:       #2f9e8f;   /* зелёный — пройденные часы в истории */
+  --past-weak:  #eaf4f2;   /* светлый тинт зелёного (ореол точки) */
 
   --radius:     16px;
   --radius-sm:  12px;
@@ -57,8 +62,8 @@ a { color: inherit; }
   transition: background .15s, border-color .15s, transform .1s;
 }
 .btn:active { transform: translateY(1px); }
-.btn-primary { background: var(--accent); color: #fff; }
-.btn-primary:hover { background: #2b8e80; }
+.btn-primary { background: var(--accent); color: var(--on-accent); }
+.btn-primary:hover { background: var(--accent-strong); }
 .btn-ghost { background: var(--surface); color: var(--ink); border-color: var(--line); }
 .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
 .btn-lg { padding: 18px; font-size: 17px; }
