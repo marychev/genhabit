@@ -1,10 +1,11 @@
 // Модель истории по часам (чистый модуль, без React).
-// Пустое состояние: каждый час — «прошёл» (зелёный) или «впереди» (серый).
-// Позже сюда ляжет наложение реальных «крестиков» из EventsRepository.
+// Каждый час — «отмечен» (крестик-событие), «прошёл» (зелёный) или «впереди» (серый).
+// «Крестики» накладываются из EventsRepository поверх пустого состояния.
 
-import { pad2 } from './time'
+import type { HabitEvent } from './events'
+import { dateKey, pad2 } from './time'
 
-export type HourState = 'past' | 'future'
+export type HourState = 'marked' | 'past' | 'future'
 
 export interface DayHistory {
   key: string // ISO-дата (yyyy-mm-dd) — стабильный ключ для React
@@ -30,16 +31,26 @@ function startOfDay(date: Date): Date {
   return d
 }
 
-function buildDay(day: Date, now: Date): DayHistory {
+// Ключ «день#час» для быстрой проверки, был ли в этот час крестик.
+function hourKey(d: Date): string {
+  return `${dateKey(d)}#${d.getHours()}`
+}
+
+function buildDay(day: Date, now: Date, marked: Set<string>): DayHistory {
+  const key = dateKey(day)
   const hours: HourState[] = []
   for (let h = 0; h < HOURS_PER_DAY; h++) {
+    if (marked.has(`${key}#${h}`)) {
+      hours.push('marked') // был крестик — важнее прошёл/впереди
+      continue
+    }
     const hourEnd = new Date(day)
     hourEnd.setHours(h + 1, 0, 0, 0)
     // час «прошёл», когда он полностью закончился
     hours.push(hourEnd <= now ? 'past' : 'future')
   }
   return {
-    key: `${day.getFullYear()}-${pad2(day.getMonth() + 1)}-${pad2(day.getDate())}`,
+    key,
     label: `${pad2(day.getDate())}.${pad2(day.getMonth() + 1)}`,
     isToday: sameDay(day, now),
     hours,
@@ -52,18 +63,38 @@ export interface HistoryWeek {
   days: DayHistory[]
 }
 
-// Несколько недель начиная с сегодняшнего дня (сегодня — первый день, дальше
-// вперёд). Сгруппировано по 7 дней для разделения и скролла в UI.
-export function buildWeeksFromToday(now: Date = new Date(), weeks = 4): HistoryWeek[] {
-  const start = startOfDay(now)
+const DAY_MS = 24 * 60 * 60 * 1000
+const FORWARD_WEEKS = 4 // сколько недель показываем вперёд, начиная с текущей
+
+// Дата самой ранней активности (или null, если событий ещё нет).
+function firstEventDate(events: HabitEvent[]): Date | null {
+  let min: Date | null = null
+  for (const e of events) {
+    const d = new Date(e.createdAt)
+    if (!min || d < min) min = d
+  }
+  return min
+}
+
+// История прогресса: начало отсчёта — день ПЕРВОЙ активности (или сегодня, если
+// активностей ещё нет), поэтому смена суток не «теряет» прошлые дни. Вперёд
+// показываем FORWARD_WEEKS недель от текущей — пустой календарь-план.
+export function buildHistory(events: HabitEvent[] = [], now: Date = new Date()): HistoryWeek[] {
+  const origin = startOfDay(firstEventDate(events) ?? now)
+  const marked = new Set(events.map((e) => hourKey(new Date(e.createdAt))))
+
+  // Прошедшие недели (от первой активности до текущей) + недели вперёд.
+  const daysSpan = Math.floor((startOfDay(now).getTime() - origin.getTime()) / DAY_MS)
+  const weeksBeforeNow = Math.floor(daysSpan / 7) // сколько недель раньше текущей
+  const weeks = weeksBeforeNow + FORWARD_WEEKS
   const result: HistoryWeek[] = []
 
   for (let w = 0; w < weeks; w++) {
     const days: DayHistory[] = []
     for (let d = 0; d < 7; d++) {
-      const day = new Date(start)
-      day.setDate(start.getDate() + w * 7 + d)
-      days.push(buildDay(day, now))
+      const day = new Date(origin)
+      day.setDate(origin.getDate() + w * 7 + d)
+      days.push(buildDay(day, now, marked))
     }
     result.push({
       index: w + 1,

@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Screen, Topbar, LevelHeader, ClockButton, Menu, HintModal } from '../components'
-import { buildWeeksFromToday } from '../data/history'
+import { buildHistory } from '../data/history'
 import { CURRENT_LEVEL } from '../data/levels'
 import { hhmm, pad2 } from '../data/time'
 import { isOnboarded, markOnboarded } from '../data/onboarding'
@@ -11,17 +11,17 @@ import './HistoryPage.css'
 const HOUR_LEGEND = [0, 6, 12, 18, 23]
 
 export default function HistoryPage() {
-  // Пустое состояние: недели от сегодня; прошедшие часы уже зелёные.
-  const weeks = useMemo(() => buildWeeksFromToday(), [])
-  const { lastEvent } = useEvents()
+  // Недели от первой активности; прошедшие часы зелёные, часы с крестиком — отмечены.
+  const { lastEvent, events } = useEvents()
+  const weeks = useMemo(() => buildHistory(events), [events])
   const lastAt = lastEvent ? hhmm(new Date(lastEvent.createdAt)) : '—'
   const navigate = useNavigate()
 
   // Подсказка-онбординг выпадает при первом заходе на историю.
   // После закрытия проект считаем «активированным» (флаг в localStorage).
-  const [hint, setHint] = useState(() => !isOnboarded())
+  const [hint, setHint] = useState(() => !isOnboarded('history'))
   const finishHint = () => {
-    markOnboarded()
+    markOnboarded('history')
     setHint(false)
   }
   const [menu, setMenu] = useState(false)
@@ -53,11 +53,7 @@ export default function HistoryPage() {
                 <div className={`date${day.isToday ? ' today' : ''}`}>{day.label}</div>
                 <div className="track">
                   {day.hours.map((state, h) => (
-                    <span
-                      key={h}
-                      className={`hour${state === 'past' ? ' past' : ''}`}
-                      title={`${pad2(h)}:00`}
-                    />
+                    <span key={h} className={`hour hour--${state}`} title={`${pad2(h)}:00`} />
                   ))}
                 </div>
               </div>

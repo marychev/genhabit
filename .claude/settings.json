@@ -26,7 +26,8 @@
       "PowerShell(wsl.exe -d Ubuntu -e bash /tmp/probe.sh)",
       "PowerShell(wsl.exe -d Ubuntu -e bash -lc 'curl -sSL \"https://dl.google.com/android/repository/commandline-tools-linux-11076708_latest.zip\" -r 0-0 -D - -o /dev/null 2>&1 | head -20')",
       "Read(///wsl.localhost/Ubuntu/home/GenHabit/**)",
-      "PowerShell(wsl.exe -d Ubuntu -e bash /tmp/apkcheck.sh)"
+      "PowerShell(wsl.exe -d Ubuntu -e bash /tmp/apkcheck.sh)",
+      "Bash(wsl -d Ubuntu bash -lc 'cd /home/GenHabit && git add -A && git commit -q -m \"feat\\(tracker\\): крестики в истории от первой активности, кулдаун-заливка кнопки, переход в историю; онбординг по шагам\" && git --no-pager log --oneline -1')"
     ],
     "additionalDirectories": [
       "\\\\wsl.localhost\\Ubuntu\\tmp"

@@ -1,19 +1,22 @@
-// Флаг «онбординг пройден» — как и события, храним в localStorage.
+// Флаги «онбординг пройден» — по шагам, храним в localStorage.
+// Разные экраны показывают свою подсказку один раз и запоминают это отдельно.
 // Чтение/запись обёрнуты в try/catch: недоступное хранилище (приватный режим,
 // отключённые куки) не должно ронять экран — по образцу eventsRepo.
-const ONBOARDED_KEY = 'genhabit.onboarded'
+export type OnboardingStep = 'main' | 'history'
 
-export function isOnboarded(): boolean {
+const keyFor = (step: OnboardingStep) => `genhabit.onboarded.${step}`
+
+export function isOnboarded(step: OnboardingStep): boolean {
   try {
-    return localStorage.getItem(ONBOARDED_KEY) === '1'
+    return localStorage.getItem(keyFor(step)) === '1'
   } catch {
     return false
   }
 }
 
-export function markOnboarded(): void {
+export function markOnboarded(step: OnboardingStep): void {
   try {
-    localStorage.setItem(ONBOARDED_KEY, '1')
+    localStorage.setItem(keyFor(step), '1')
   } catch {
     // хранилище недоступно — переживём, подсказка просто покажется снова
   }

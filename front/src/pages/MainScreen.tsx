@@ -1,8 +1,11 @@
 import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { Screen, Topbar, LevelHeader, ClockButton, Menu, Modal, Material, Button, HintModal } from '../components'
 import { useEvents } from '../hooks/useEvents'
 import { useNow } from '../hooks/useNow'
+import { useCooldown } from '../hooks/useCooldown'
 import { CURRENT_LEVEL } from '../data/levels'
+import { isOnboarded, markOnboarded } from '../data/onboarding'
 import { hhmm } from '../data/time'
 import { formatElapsed } from '../data/duration'
 import './MainScreen.css'
@@ -10,17 +13,34 @@ import './MainScreen.css'
 // Главный экран действия: отметить «крестик», увидеть сколько прошло,
 // открыть материал «вместо сигареты». Собран из общих компонентов.
 const CARDS = 1 // временно: сколько карточек-заглушек показать
+const REDIRECT_DELAY_MS = 2000 // пауза после отметки перед переходом в историю
+const COOLDOWN_MS = 10 * 60 * 1000 // блокировка кнопки от прошлой отметки (10 мин)
 
 export default function MainScreen() {
   const { add, lastEvent } = useEvents()
   const now = useNow()
-  const [material, setMaterial] = useState(false)
-  const closeMaterial = () => setMaterial(false)
-  const [hint, setHint] = useState(false)
-  const closeHint = () => setHint(false)
-  const [menu, setMenu] = useState(false)
+  const navigate = useNavigate()
 
   const lastDate = lastEvent ? new Date(lastEvent.createdAt) : null
+  const { locked, elapsedMs, durationMs } = useCooldown(lastDate ? lastDate.getTime() : null, COOLDOWN_MS)
+
+  // Отметка действия: фиксируем крестик, показываем «Прошло 0 минут» и через
+  // паузу уходим в историю — там час события помечается красным крестиком.
+  const markAndGo = async () => {
+    if (locked) return
+    await add()
+    setTimeout(() => navigate('/history'), REDIRECT_DELAY_MS)
+  }
+  const [material, setMaterial] = useState(false)
+  const closeMaterial = () => setMaterial(false)
+  // Подсказка-онбординг выпадает при первом запуске главного экрана.
+  const [hint, setHint] = useState(() => !isOnboarded('main'))
+  const closeHint = () => {
+    markOnboarded('main')
+    setHint(false)
+  }
+  const [menu, setMenu] = useState(false)
+
   const lastAt = lastDate ? hhmm(lastDate) : '—'
   const nowAt = hhmm(now)
   const elapsed = lastDate ? formatElapsed(now.getTime() - lastDate.getTime()) : '—'
@@ -31,7 +51,7 @@ export default function MainScreen() {
       <LevelHeader level={CURRENT_LEVEL.level} note={CURRENT_LEVEL.note} />
 
       <section className="clock-wrap">
-        <ClockButton onClick={() => void add()} />
+        <ClockButton onClick={() => void markAndGo()} locked={locked} elapsedMs={elapsedMs} durationMs={durationMs} />
       </section>
 
       <section className="elapsed">

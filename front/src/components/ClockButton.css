@@ -1,5 +1,7 @@
 /* Круглая кнопка-часы: единая для действия (главный экран) и навигации (история). */
 .clock-btn {
+  position: relative;
+  overflow: hidden; /* заливка обрезается по кругу */
   width: 220px;
   height: 220px;
   border-radius: 50%;
@@ -24,6 +26,38 @@
   transform: scale(0.97);
 }
 
+/* Кулдаун: кнопка недоступна, наведение/нажатие не реагируют. */
+.clock-btn--locked {
+  cursor: not-allowed;
+  border-color: var(--line);
+}
+.clock-btn--locked:hover {
+  border-color: var(--line);
+}
+.clock-btn--locked:active {
+  transform: none;
+}
+
+/* Поднимающаяся «заливка» снизу — прогресс ожидания (0 → полный круг).
+   Анимируется целиком через CSS; длительность/сдвиг задаёт компонент по
+   elapsed/duration (отрицательный animation-delay = «доиграть с середины»). */
+.clock-btn__fill {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 0;
+  background: var(--accent-weak);
+  animation-name: clock-fill;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+  z-index: 0;
+}
+@keyframes clock-fill {
+  from { height: 0; }
+  to { height: 100%; }
+}
+
 /* плавающая: снизу-справа колонки (max 640px), не разъезжается по ширине */
 .clock-btn--fixed {
   position: fixed;
@@ -34,12 +68,16 @@
 }
 
 .clock-btn__time {
+  position: relative; /* поверх заливки */
+  z-index: 1;
   font-size: 44px;
   font-weight: 300;
   font-variant-numeric: tabular-nums;
   letter-spacing: 1px;
 }
 .clock-btn__caption {
+  position: relative; /* поверх заливки */
+  z-index: 1;
   margin-top: 10px;
   font-size: 13px;
   color: var(--ink-soft);

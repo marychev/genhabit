@@ -9,3 +9,8 @@ export function pad2(n: number): string {
 export function hhmm(d: Date): string {
   return `${pad2(d.getHours())}:${pad2(d.getMinutes())}`
 }
+
+// Дата → "yyyy-mm-dd" — стабильный ключ дня (React-ключи, сопоставление событий).
+export function dateKey(d: Date): string {
+  return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`
+}
