@@ -1,0 +1,118 @@
+/* Главный экран — портировано из temp/verska/index.html. */
+
+.main .dial-wrap {
+  display: grid;
+  place-items: center;
+  margin-top: 28px;
+}
+
+/* --- «Сколько прошло»: пунктир от прошлого раза к текущему времени --- */
+.main .elapsed {
+  margin-top: 28px;
+}
+.main .elapsed .label {
+  text-align: center;
+  font-size: 14px;
+  color: var(--ink-soft);
+  margin-bottom: 12px;
+}
+.main .elapsed .label b {
+  color: var(--ink);
+  font-weight: 600;
+}
+.main .elapsed .track {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.main .elapsed .from {
+  flex: none;
+  font-size: 13px;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+.main .elapsed .line {
+  flex: 1;
+  height: 2px;
+  position: relative;
+  background: repeating-linear-gradient(to right, var(--accent) 0 10px, transparent 10px 18px);
+}
+.main .elapsed .line::after {
+  content: '';
+  position: absolute;
+  right: -1px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 6px solid transparent;
+  border-left-color: var(--accent);
+}
+.main .elapsed .now {
+  flex: none;
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+  background: var(--accent-weak);
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  padding: 6px 12px;
+}
+
+/* --- Карточки-ссылки/рекомендации --- */
+.main .cards {
+  margin-top: 28px;
+}
+.main .cards-inner {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.main .card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 240px; /* видно ~3 карточки, дальше скролл */
+  overflow-y: auto;
+  padding-right: 4px;
+  -webkit-overflow-scrolling: touch;
+}
+.main .card-list::-webkit-scrollbar {
+  width: 6px;
+}
+.main .card-list::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 6px;
+}
+.main .card-link {
+  display: block;
+  width: 100%;
+  text-align: center;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+.main .card-link:hover {
+  background: var(--accent-weak);
+  border-color: var(--accent);
+}
+.main .more {
+  text-align: center;
+  padding: 6px;
+  font-size: 14px;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+.main .more:hover {
+  color: var(--accent);
+}

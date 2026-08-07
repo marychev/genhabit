@@ -1,0 +1,43 @@
+/* Большой круг-циферблат / кнопка действия. */
+.dial {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 2px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow);
+  color: var(--ink);
+  padding: 0;
+}
+/* когда это <button> */
+button.dial {
+  cursor: pointer;
+  font: inherit;
+  transition: border-color 0.15s, transform 0.1s;
+}
+button.dial:hover {
+  border-color: var(--accent);
+}
+button.dial:active {
+  transform: scale(0.97);
+}
+
+.dial__time {
+  font-size: 44px;
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 1px;
+}
+.dial__caption {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+.dial__caption b {
+  color: var(--accent);
+  font-weight: 600;
+}

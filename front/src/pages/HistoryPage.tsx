@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Screen, ClockButton, Modal, Button } from '../components'
+import { Screen, Topbar, LevelHeader, ClockButton, Modal, Button } from '../components'
 import { buildWeeksFromToday } from '../data/history'
 import { hhmm, pad2 } from '../data/time'
 import { isOnboarded, markOnboarded } from '../data/onboarding'
@@ -26,21 +26,8 @@ export default function HistoryPage() {
 
   return (
     <Screen className="history">
-      <header className="topbar">
-        <div className="last-time">
-          Прошлый раз в: <b>{lastAt}</b>
-        </div>
-        <button className="icon-btn hamburger" type="button" aria-label="Меню">
-          <span />
-          <span />
-          <span />
-        </button>
-      </header>
-
-      <section className="level">
-        <h1>Уровень 0</h1>
-        <p>Просто отмечай каждый раз</p>
-      </section>
+      <Topbar lastAt={lastAt} />
+      <LevelHeader level={0} note="Просто отмечай каждый раз" />
 
       <div className="list-head">
         <div className="date-col">Дата</div>

@@ -1,24 +1,7 @@
 /* Страница истории — портировано из temp/verska/history.html.
    Пустое состояние: серые точки; прошедшие часы — зелёные (past). */
 
-/* Верхняя панель: «Прошлый раз в» + меню */
-.history .topbar {
-  display: flex; align-items: center; justify-content: space-between;
-  gap: 12px; min-height: 44px;
-}
-.history .last-time { font-size: 14px; color: var(--ink-soft); }
-.history .last-time b { color: var(--ink); font-weight: 600; }
-/* базовый вид — из общего .icon-btn (global.css); тут только размер и «бургер» */
-.history .icon-btn { width: 44px; height: 44px; gap: 4px; }
-.history .icon-btn:active { background: var(--bg); }
-.history .icon-btn.hamburger span {
-  display: block; width: 20px; height: 2px; background: var(--ink); border-radius: 2px;
-}
-
-/* Заголовок уровня — по центру */
-.history .level { text-align: center; margin-top: 24px; }
-.history .level h1 { margin: 0; font-size: 24px; font-weight: 600; letter-spacing: .2px; }
-.history .level p { margin: 6px 0 0; font-size: 14px; color: var(--ink-soft); }
+/* Шапка (Topbar) и заголовок уровня (LevelHeader) — общие компоненты. */
 
 /* Легенда часов */
 .history .list-head {

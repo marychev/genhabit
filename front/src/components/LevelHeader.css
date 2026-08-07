@@ -1,0 +1,16 @@
+/* Заголовок уровня — по центру (общий компонент). */
+.level {
+  text-align: center;
+  margin-top: 28px;
+}
+.level h1 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+.level p {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
