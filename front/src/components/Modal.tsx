@@ -1,6 +1,6 @@
-import { useEffect, useRef } from 'react'
 import type { ReactNode } from 'react'
 import { createPortal } from 'react-dom'
+import { useDismissable } from '../hooks/useDismissable'
 import './Modal.css'
 
 interface ModalProps {
@@ -15,25 +15,7 @@ interface ModalProps {
 // Закрывается по кнопке «назад», клику по фону и Esc. Переиспользуется
 // на разных экранах (материал/рекомендация, подсказки онбординга и т.д.).
 export default function Modal({ open, onClose, title, children, footer }: ModalProps) {
-  // Держим onClose в ref, чтобы слушатель Esc навешивался один раз на открытие,
-  // а не пере-навешивался на каждый ре-рендер родителя (onClose обычно инлайн-стрелка).
-  const onCloseRef = useRef(onClose)
-  useEffect(() => {
-    onCloseRef.current = onClose
-  })
-
-  useEffect(() => {
-    if (!open) return
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onCloseRef.current()
-    }
-    document.addEventListener('keydown', onKey)
-    document.body.style.overflow = 'hidden' // фон не скроллится под модалкой
-    return () => {
-      document.removeEventListener('keydown', onKey)
-      document.body.style.overflow = ''
-    }
-  }, [open])
+  useDismissable(open, onClose)
 
   if (!open) return null
 

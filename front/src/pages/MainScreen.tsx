@@ -1,7 +1,8 @@
 import { useState } from 'react'
-import { Screen, Topbar, LevelHeader, ClockButton, Modal, Material, Button, HintModal } from '../components'
+import { Screen, Topbar, LevelHeader, ClockButton, Menu, Modal, Material, Button, HintModal } from '../components'
 import { useEvents } from '../hooks/useEvents'
 import { useNow } from '../hooks/useNow'
+import { CURRENT_LEVEL } from '../data/levels'
 import { hhmm } from '../data/time'
 import { formatElapsed } from '../data/duration'
 import './MainScreen.css'
@@ -17,6 +18,7 @@ export default function MainScreen() {
   const closeMaterial = () => setMaterial(false)
   const [hint, setHint] = useState(false)
   const closeHint = () => setHint(false)
+  const [menu, setMenu] = useState(false)
 
   const lastDate = lastEvent ? new Date(lastEvent.createdAt) : null
   const lastAt = lastDate ? hhmm(lastDate) : '—'
@@ -25,8 +27,8 @@ export default function MainScreen() {
 
   return (
     <Screen className="main">
-      <Topbar lastAt={lastAt} />
-      <LevelHeader level={1} note="Минимальный промежуток 1 час" />
+      <Topbar lastAt={lastAt} onMenu={() => setMenu(true)} />
+      <LevelHeader level={CURRENT_LEVEL.level} note={CURRENT_LEVEL.note} />
 
       <section className="clock-wrap">
         <ClockButton onClick={() => void add()} />
@@ -60,6 +62,8 @@ export default function MainScreen() {
       <button type="button" className="dev-hint-link" onClick={() => setHint(true)}>
         показать подсказку-онбординг
       </button>
+
+      <Menu open={menu} onClose={() => setMenu(false)} />
 
       <HintModal
         open={hint}

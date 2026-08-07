@@ -11,7 +11,25 @@
       "Bash(wsl.exe -d Ubuntu -e bash -lc 'cd /home/GenHabit/front/src/components && rm -f TextField.tsx && echo \"components now:\" && ls')",
       "Bash(wsl.exe -d Ubuntu -e bash -lc 'cd /home/GenHabit && timeout 420 docker run --rm -v \"$PWD/back\":/app -w /app golang:1.25-alpine sh -c \"go get modernc.org/sqlite@latest && go mod tidy && echo TIDY_OK\" 2>&1 | tail -15')",
       "Bash(wsl.exe -d Ubuntu -e bash -lc 'cd /home/GenHabit *)",
-      "Bash(wsl.exe -d Ubuntu -e bash -lc 'cd /home/GenHabit/front && echo \"=== tsc ===\" && npx tsc --noEmit 2>&1 | head -20; echo \"tsc exit=$?\" *)"
+      "Bash(wsl.exe -d Ubuntu -e bash -lc 'cd /home/GenHabit/front && echo \"=== tsc ===\" && npx tsc --noEmit 2>&1 | head -20; echo \"tsc exit=$?\" *)",
+      "PowerShell(wsl.exe -d Ubuntu -e bash -lc 'curl -s -o /dev/null -w \"history:%{http_code}\\\\n\" -H \"Accept: text/html\" http://localhost:5173/history; curl -s -o /dev/null -w \"time_module:%{http_code}\\\\n\" http://localhost:5173/src/data/time.ts')",
+      "PowerShell(wsl.exe -d Ubuntu -e bash -lc 'cd /home/GenHabit/front && npx tsc --noEmit 2>&1 | head -30; echo \"TSC_EXIT:${PIPESTATUS[0]}\"')",
+      "Bash(cat)",
+      "Bash(cp /tmp/smoke.sh \"//wsl.localhost/Ubuntu/tmp/smoke.sh\")",
+      "PowerShell(wsl.exe -d Ubuntu -e bash /tmp/smoke.sh)",
+      "PowerShell(python \"C:\\\\Users\\\\Garpix\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\--wsl-localhost-Ubuntu-home-GenHabit\\\\1736eecb-c47b-44c7-b4f3-56b8adff1542\\\\scratchpad\\\\extract.py\")",
+      "PowerShell(wsl.exe -d Ubuntu -e bash -lc 'cd /home/GenHabit/front && npx tsc --noEmit 2>&1 | head -20; echo \"TSC_EXIT:${PIPESTATUS[0]}\"')",
+      "Bash(git add *)",
+      "Bash(git commit -q -m ' *)",
+      "PowerShell(wsl.exe -d Ubuntu -e bash -lc 'cd /home/GenHabit/front && npm install @capacitor/core@^6 @capacitor/android@^6 && npm install -D @capacitor/cli@^6 2>&1 | tail -20; echo \"EXIT:${PIPESTATUS[0]}\"')",
+      "PowerShell(wsl.exe -d Ubuntu -e bash -lc 'cd /home/GenHabit/front && npm run build 2>&1 | tail -15; echo \"BUILD_EXIT:${PIPESTATUS[0]}\"')",
+      "PowerShell(wsl.exe -d Ubuntu -e bash /tmp/probe.sh)",
+      "PowerShell(wsl.exe -d Ubuntu -e bash -lc 'curl -sSL \"https://dl.google.com/android/repository/commandline-tools-linux-11076708_latest.zip\" -r 0-0 -D - -o /dev/null 2>&1 | head -20')",
+      "Read(///wsl.localhost/Ubuntu/home/GenHabit/**)",
+      "PowerShell(wsl.exe -d Ubuntu -e bash /tmp/apkcheck.sh)"
+    ],
+    "additionalDirectories": [
+      "\\\\wsl.localhost\\Ubuntu\\tmp"
     ]
   }
 }

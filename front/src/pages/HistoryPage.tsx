@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Screen, Topbar, LevelHeader, ClockButton, HintModal } from '../components'
+import { Screen, Topbar, LevelHeader, ClockButton, Menu, HintModal } from '../components'
 import { buildWeeksFromToday } from '../data/history'
+import { CURRENT_LEVEL } from '../data/levels'
 import { hhmm, pad2 } from '../data/time'
 import { isOnboarded, markOnboarded } from '../data/onboarding'
 import { useEvents } from '../hooks/useEvents'
@@ -23,11 +24,12 @@ export default function HistoryPage() {
     markOnboarded()
     setHint(false)
   }
+  const [menu, setMenu] = useState(false)
 
   return (
     <Screen className="history">
-      <Topbar lastAt={lastAt} />
-      <LevelHeader level={0} note="Просто отмечай каждый раз" />
+      <Topbar lastAt={lastAt} onMenu={() => setMenu(true)} />
+      <LevelHeader level={CURRENT_LEVEL.level} note={CURRENT_LEVEL.note} />
 
       <div className="list-head">
         <div className="date-col">Дата</div>
@@ -68,6 +70,8 @@ export default function HistoryPage() {
       <button type="button" className="dev-hint-link" onClick={() => setHint(true)}>
         показать подсказку-онбординг
       </button>
+
+      <Menu open={menu} onClose={() => setMenu(false)} />
 
       <ClockButton to="/app" fixed />
 
