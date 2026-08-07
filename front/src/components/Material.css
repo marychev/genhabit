@@ -1,0 +1,40 @@
+/* Контент материала/рекомендации (внутри модалки). */
+.material__media {
+  height: 150px;
+  margin-bottom: 16px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-weak);
+  border: 1px solid var(--line);
+  display: grid;
+  place-content: center;
+  color: var(--accent);
+}
+
+.material__eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.material__title {
+  margin: 6px 0 4px;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.material__meta {
+  margin: 0 0 14px;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+.material__lead {
+  margin: 0 0 14px;
+  color: var(--ink-soft);
+}
+.material p {
+  margin: 0 0 12px;
+}
+.material p:last-child {
+  margin-bottom: 0;
+}

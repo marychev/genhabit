@@ -1,7 +1,9 @@
-import { useMemo } from 'react'
-import { Screen, ClockButton } from '../components'
+import { useMemo, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
+import { Screen, ClockButton, Modal, Button } from '../components'
 import { buildWeeksFromToday } from '../data/history'
 import { hhmm, pad2 } from '../data/time'
+import { isOnboarded, markOnboarded } from '../data/onboarding'
 import { useEvents } from '../hooks/useEvents'
 import './HistoryPage.css'
 
@@ -12,6 +14,15 @@ export default function HistoryPage() {
   const weeks = useMemo(() => buildWeeksFromToday(), [])
   const { lastEvent } = useEvents()
   const lastAt = lastEvent ? hhmm(new Date(lastEvent.createdAt)) : '—'
+  const navigate = useNavigate()
+
+  // Подсказка-онбординг выпадает при первом заходе на историю.
+  // После закрытия проект считаем «активированным» (флаг в localStorage).
+  const [hint, setHint] = useState(() => !isOnboarded())
+  const finishHint = () => {
+    markOnboarded()
+    setHint(false)
+  }
 
   return (
     <Screen className="history">
@@ -66,7 +77,40 @@ export default function HistoryPage() {
         ))}
       </div>
 
+      {/* Временная напоминалка: модалка-подсказка живёт тут. Уберём позже. */}
+      <button type="button" className="dev-hint-link" onClick={() => setHint(true)}>
+        показать подсказку-онбординг
+      </button>
+
       <ClockButton to="/app" />
+
+      <Modal
+        open={hint}
+        onClose={finishHint}
+        title="Как это работает"
+        footer={
+          <Button
+            onClick={() => {
+              finishHint()
+              navigate('/app')
+            }}
+          >
+            Далее
+          </Button>
+        }
+      >
+        <div className="hint">
+          <p>Тут ты сможешь видеть и контролировать свой процесс. Пока он чистый.</p>
+          <p>
+            Мы начнём с <b>0-го уровня</b>: всю неделю, когда будешь курить, просто нажимай кнопку —
+            это фиксирует свершение привычки.
+          </p>
+          <p>
+            Можешь узнать подробнее об{' '}
+            <span className="hint__link">Уровнях и Философии проекта</span>.
+          </p>
+        </div>
+      </Modal>
     </Screen>
   )
 }

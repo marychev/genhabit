@@ -8,13 +8,8 @@
 }
 .history .last-time { font-size: 14px; color: var(--ink-soft); }
 .history .last-time b { color: var(--ink); font-weight: 600; }
-.history .icon-btn {
-  width: 44px; height: 44px;
-  border: 1px solid var(--line); background: var(--surface);
-  border-radius: var(--radius-sm);
-  display: grid; place-content: center; gap: 4px;
-  cursor: pointer; padding: 0; color: var(--ink);
-}
+/* базовый вид — из общего .icon-btn (global.css); тут только размер и «бургер» */
+.history .icon-btn { width: 44px; height: 44px; gap: 4px; }
 .history .icon-btn:active { background: var(--bg); }
 .history .icon-btn.hamburger span {
   display: block; width: 20px; height: 2px; background: var(--ink); border-radius: 2px;
@@ -89,3 +84,18 @@
   background: var(--dot-empty); flex: none;
 }
 .history .hour.past { background: var(--accent); box-shadow: 0 0 0 2px var(--accent-weak); }
+
+/* Текст онбординг-подсказки внутри модалки */
+.hint p { margin: 0 0 12px; }
+.hint p:last-child { margin-bottom: 0; }
+.hint__link { color: var(--accent); font-weight: 600; cursor: pointer; }
+
+/* Временная ссылка-напоминалка «показать модалку» (мелким текстом) */
+.history .dev-hint-link {
+  align-self: center;
+  margin-top: 16px;
+  background: none; border: none; padding: 4px;
+  font-size: 12px; color: var(--ink-soft);
+  text-decoration: underline dotted; cursor: pointer;
+}
+.history .dev-hint-link:hover { color: var(--accent); }

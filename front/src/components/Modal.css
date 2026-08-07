@@ -1,0 +1,69 @@
+/* Универсальная модалка: бэкдроп + панель (снизу лист на телефоне, карточка на широком). */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(20, 30, 35, 0.45);
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  animation: modal-fade 0.15s ease;
+}
+
+.modal-panel {
+  width: 100%;
+  max-width: 560px;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border-radius: var(--radius) var(--radius) 0 0;
+  box-shadow: var(--shadow-lg);
+  animation: modal-rise 0.2s ease;
+}
+
+/* На широком экране — центрированная карточка со скруглением со всех сторон. */
+@media (min-width: 560px) {
+  .modal-overlay {
+    align-items: center;
+    padding: 24px;
+  }
+  .modal-panel {
+    border-radius: var(--radius);
+    max-height: 88vh;
+  }
+}
+
+/* Шапка: «назад» слева, заголовок по центру, симметричный отступ справа. */
+.modal-head {
+  display: grid;
+  grid-template-columns: 40px 1fr 40px;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 12px 10px;
+  border-bottom: 1px solid var(--line);
+}
+.modal-title {
+  text-align: center;
+  font-size: 16px;
+  font-weight: 600;
+}
+.modal-body {
+  padding: 16px 20px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.modal-foot {
+  padding: 12px 20px calc(16px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--line);
+}
+
+@keyframes modal-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes modal-rise {
+  from { transform: translateY(16px); }
+  to { transform: translateY(0); }
+}
