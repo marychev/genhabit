@@ -1,21 +1,50 @@
-/* Круглая кнопка-часы, зафиксирована снизу-справа внутри колонки (max 640px). */
+/* Круглая кнопка-часы: единая для действия (главный экран) и навигации (история). */
 .clock-btn {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 2px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow);
+  color: var(--ink);
+  padding: 0;
+  cursor: pointer;
+  text-decoration: none;
+  font: inherit;
+  transition: border-color 0.15s, transform 0.1s;
+}
+.clock-btn:hover {
+  border-color: var(--accent);
+}
+.clock-btn:active {
+  transform: scale(0.97);
+}
+
+/* плавающая: снизу-справа колонки (max 640px), не разъезжается по ширине */
+.clock-btn--fixed {
   position: fixed;
-  bottom: 50px; /* приподнята — кнопка чуть заезжает на список */
+  bottom: 50px;
   right: max(20px, calc(50% - 320px + 20px));
   z-index: 10;
-  width: 116px; height: 116px;
-  border-radius: 50%;
-  border: 2px solid var(--line);
-  background: var(--surface);
-  display: grid; place-content: center;
   box-shadow: var(--shadow-lg);
-  text-decoration: none; color: var(--ink);
-  transition: border-color .15s, transform .1s;
 }
-.clock-btn:hover { border-color: var(--accent); }
-.clock-btn:active { transform: scale(.96); }
+
 .clock-btn__time {
-  font-size: 28px; font-weight: 300;
-  font-variant-numeric: tabular-nums; letter-spacing: .5px;
+  font-size: 44px;
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 1px;
+}
+.clock-btn__caption {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+.clock-btn__caption b {
+  color: var(--accent);
+  font-weight: 600;
 }

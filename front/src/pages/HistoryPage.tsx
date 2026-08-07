@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Screen, Topbar, LevelHeader, ClockButton, Modal, Button } from '../components'
+import { Screen, Topbar, LevelHeader, ClockButton, HintModal } from '../components'
 import { buildWeeksFromToday } from '../data/history'
 import { hhmm, pad2 } from '../data/time'
 import { isOnboarded, markOnboarded } from '../data/onboarding'
@@ -69,35 +69,23 @@ export default function HistoryPage() {
         показать подсказку-онбординг
       </button>
 
-      <ClockButton to="/app" />
+      <ClockButton to="/app" fixed />
 
-      <Modal
+      <HintModal
         open={hint}
         onClose={finishHint}
         title="Как это работает"
-        footer={
-          <Button
-            onClick={() => {
-              finishHint()
-              navigate('/app')
-            }}
-          >
-            Далее
-          </Button>
+        text={
+          'Тут ты сможешь видеть и контролировать свой процесс. Пока он чистый. ' +
+          'Мы начнём с 0-го уровня: всю неделю, когда будешь курить, просто нажимай кнопку "Действие: Курить" — ' +
+          'это зафиксирует свершение привычки. Подробнее в статье "Философии проекта".'
         }
-      >
-        <div className="hint">
-          <p>Тут ты сможешь видеть и контролировать свой процесс. Пока он чистый.</p>
-          <p>
-            Мы начнём с <b>0-го уровня</b>: всю неделю, когда будешь курить, просто нажимай кнопку —
-            это фиксирует свершение привычки.
-          </p>
-          <p>
-            Можешь узнать подробнее об{' '}
-            <span className="hint__link">Уровнях и Философии проекта</span>.
-          </p>
-        </div>
-      </Modal>
+        actionLabel="Далее"
+        onAction={() => {
+          finishHint()
+          navigate('/app')
+        }}
+      />
     </Screen>
   )
 }

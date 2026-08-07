@@ -1,6 +1,6 @@
 /* Главный экран — портировано из temp/verska/index.html. */
 
-.main .dial-wrap {
+.main .clock-wrap {
   display: grid;
   place-items: center;
   margin-top: 28px;

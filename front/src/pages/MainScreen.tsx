@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Screen, Topbar, LevelHeader, Dial, Modal, Material, Button } from '../components'
+import { Screen, Topbar, LevelHeader, ClockButton, Modal, Material, Button, HintModal } from '../components'
 import { useEvents } from '../hooks/useEvents'
 import { useNow } from '../hooks/useNow'
 import { hhmm } from '../data/time'
@@ -8,13 +8,15 @@ import './MainScreen.css'
 
 // Главный экран действия: отметить «крестик», увидеть сколько прошло,
 // открыть материал «вместо сигареты». Собран из общих компонентов.
-const CARDS = 6 // временно: сколько карточек-заглушек показать
+const CARDS = 1 // временно: сколько карточек-заглушек показать
 
 export default function MainScreen() {
   const { add, lastEvent } = useEvents()
   const now = useNow()
   const [material, setMaterial] = useState(false)
   const closeMaterial = () => setMaterial(false)
+  const [hint, setHint] = useState(false)
+  const closeHint = () => setHint(false)
 
   const lastDate = lastEvent ? new Date(lastEvent.createdAt) : null
   const lastAt = lastDate ? hhmm(lastDate) : '—'
@@ -26,17 +28,8 @@ export default function MainScreen() {
       <Topbar lastAt={lastAt} />
       <LevelHeader level={1} note="Минимальный промежуток 1 час" />
 
-      <section className="dial-wrap">
-        <Dial
-          time={nowAt}
-          caption={
-            <>
-              Действие: <b>{lastAt}</b>
-            </>
-          }
-          onClick={() => void add()}
-          ariaLabel="Отметить действие"
-        />
+      <section className="clock-wrap">
+        <ClockButton onClick={() => void add()} />
       </section>
 
       <section className="elapsed">
@@ -62,6 +55,21 @@ export default function MainScreen() {
           <div className="more">Дальше …</div>
         </div>
       </section>
+
+      {/* Ссылка-онбординг (заглушка) — открывает модалку-подсказку. */}
+      <button type="button" className="dev-hint-link" onClick={() => setHint(true)}>
+        показать подсказку-онбординг
+      </button>
+
+      <HintModal
+        open={hint}
+        onClose={closeHint}
+        title="Как это работает"
+        text={
+          'Тут от тебя требуется просто кликнуть кнопку и пойти курить. ' +
+          'Ну, или, если ты вдруг передумал, не нажимай её — не фиксируй свершение привычки.'
+        }
+      />
 
       <Modal
         open={material}

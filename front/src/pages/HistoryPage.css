@@ -68,17 +68,4 @@
 }
 .history .hour.past { background: var(--accent); box-shadow: 0 0 0 2px var(--accent-weak); }
 
-/* Текст онбординг-подсказки внутри модалки */
-.hint p { margin: 0 0 12px; }
-.hint p:last-child { margin-bottom: 0; }
-.hint__link { color: var(--accent); font-weight: 600; cursor: pointer; }
-
-/* Временная ссылка-напоминалка «показать модалку» (мелким текстом) */
-.history .dev-hint-link {
-  align-self: center;
-  margin-top: 16px;
-  background: none; border: none; padding: 4px;
-  font-size: 12px; color: var(--ink-soft);
-  text-decoration: underline dotted; cursor: pointer;
-}
-.history .dev-hint-link:hover { color: var(--accent); }
+/* Модалка-подсказка (HintModal) и .dev-hint-link — общие компоненты/стили */
