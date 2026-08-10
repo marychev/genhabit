@@ -80,4 +80,7 @@
 /* Отмеченный час — красный крестик (.crossmark) поверх точки */
 .history .hour--marked { background: transparent; box-shadow: none; --x-len: 12px; }
 
+/* Счётчик отметок за час (>1) — смещение/размер поверх примитива .count-badge */
+.history .hour__count { top: -8px; right: -7px; font-size: 8px; }
+
 /* Модалка-подсказка (HintModal) и .dev-hint-link — общие компоненты/стили */

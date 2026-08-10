@@ -5,6 +5,8 @@ import WelcomePage from './pages/WelcomePage'
 import MainScreen from './pages/MainScreen'
 import HistoryPage from './pages/HistoryPage'
 import DayDetailPage from './pages/DayDetailPage'
+import LibraryPage from './pages/LibraryPage'
+import ArticlePage from './pages/ArticlePage'
 import './styles/global.css'
 
 // Личное офлайн-приложение: без аккаунтов. Экраны входа/регистрации
@@ -17,6 +19,8 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
         <Route path="/app" element={<MainScreen />} />
         <Route path="/history" element={<HistoryPage />} />
         <Route path="/history/:dayKey" element={<DayDetailPage />} />
+        <Route path="/library" element={<LibraryPage />} />
+        <Route path="/library/:slug" element={<ArticlePage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>

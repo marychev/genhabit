@@ -1,0 +1,51 @@
+/* Раздел «Полезное»: список карточек-статей. Каркас (Screen/Topbar/.level)
+   и типографика — из общих стилей. */
+
+.lib-list {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Карточка статьи — как карточки-материалы: акцентный надзаголовок + название. */
+.lib-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color 0.12s, box-shadow 0.12s, transform 0.12s;
+}
+.lib-card:hover {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-lg);
+}
+
+.lib-card__eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.lib-card__title {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.lib-card__lead {
+  color: var(--ink-soft);
+  font-size: 14px;
+  line-height: 1.4;
+}
+.lib-card__meta {
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--ink-soft);
+}

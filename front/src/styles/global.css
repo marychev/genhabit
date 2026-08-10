@@ -95,6 +95,15 @@ a { color: inherit; }
 .crossmark::before { transform: translate(-50%, -50%) rotate(45deg); }
 .crossmark::after  { transform: translate(-50%, -50%) rotate(-45deg); }
 
+/* --- Счётчик отметок за час (>1) — красная цифра поверх крестика. Общий
+   примитив; смещение и размер задаёт call-site (сверху-справа от крестика). */
+.count-badge {
+  position: absolute;
+  font-weight: 700; line-height: 1;
+  color: var(--danger);
+  font-variant-numeric: tabular-nums;
+}
+
 /* --- Временная ссылка-напоминалка (мелким текстом) — открыть модалку-подсказку --- */
 .dev-hint-link {
   align-self: flex-start;

@@ -61,8 +61,12 @@ export default function HistoryPage() {
                     <span
                       key={h}
                       className={`hour hour--${state}${state === 'marked' ? ' crossmark' : ''}`}
-                      title={`${pad2(h)}:00`}
-                    />
+                      title={`${pad2(h)}:00${day.counts[h] > 1 ? ` — ${day.counts[h]}` : ''}`}
+                    >
+                      {state === 'marked' && day.counts[h] > 1 && (
+                        <span className="hour__count count-badge">{day.counts[h]}</span>
+                      )}
+                    </span>
                   ))}
                 </div>
               </button>

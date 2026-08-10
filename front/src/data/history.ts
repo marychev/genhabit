@@ -13,6 +13,8 @@ export interface DayHistory {
   label: string // dd.mm
   isToday: boolean
   hours: HourState[] // ровно 24
+  counts: number[] // ровно 24 — сколько отметок в каждом часу (0, если нет)
+  eventsByHour: HabitEvent[][] // ровно 24 — отметки каждого часа, по времени
 }
 
 const HOURS_PER_DAY = 24
@@ -32,16 +34,38 @@ function startOfDay(date: Date): Date {
   return d
 }
 
-// Ключ «день#час» для быстрой проверки, был ли в этот час крестик.
+// Ключ «день#час» для сопоставления событий с ячейкой истории.
 function hourKey(d: Date): string {
   return `${dateKey(d)}#${d.getHours()}`
 }
 
-function buildDay(day: Date, now: Date, marked: Set<string>): DayHistory {
+// События по «день#час», каждый бакет отсортирован по времени — один проход.
+// Единственное место, где события раскладываются по часам: и счётчики, и списки
+// отметок (редактор, тултипы) потом берутся из готовых бакетов.
+function groupByHour(events: HabitEvent[]): Map<string, HabitEvent[]> {
+  const groups = new Map<string, HabitEvent[]>()
+  for (const e of events) {
+    const k = hourKey(new Date(e.createdAt))
+    const bucket = groups.get(k)
+    if (bucket) bucket.push(e)
+    else groups.set(k, [e])
+  }
+  for (const bucket of groups.values()) {
+    bucket.sort((a, b) => a.createdAt.localeCompare(b.createdAt))
+  }
+  return groups
+}
+
+function buildDay(day: Date, now: Date, groups: Map<string, HabitEvent[]>): DayHistory {
   const key = dateKey(day)
   const hours: HourState[] = []
+  const counts: number[] = []
+  const eventsByHour: HabitEvent[][] = []
   for (let h = 0; h < HOURS_PER_DAY; h++) {
-    if (marked.has(`${key}#${h}`)) {
+    const bucket = groups.get(`${key}#${h}`) ?? []
+    eventsByHour.push(bucket)
+    counts.push(bucket.length)
+    if (bucket.length > 0) {
       hours.push('marked') // был крестик — важнее прошёл/впереди
       continue
     }
@@ -56,6 +80,8 @@ function buildDay(day: Date, now: Date, marked: Set<string>): DayHistory {
     label: `${pad2(day.getDate())}.${pad2(day.getMonth() + 1)}`,
     isToday: sameDay(day, now),
     hours,
+    counts,
+    eventsByHour,
   }
 }
 
@@ -76,8 +102,7 @@ export function buildDayByKey(
 ): DayHistory | null {
   const day = parseDayKeyDate(key)
   if (!day) return null
-  const marked = new Set(events.map((e) => hourKey(new Date(e.createdAt))))
-  return buildDay(day, now, marked)
+  return buildDay(day, now, groupByHour(events))
 }
 
 export interface HistoryWeek {
@@ -104,7 +129,7 @@ function firstEventDate(events: HabitEvent[]): Date | null {
 // показываем FORWARD_WEEKS недель от текущей — пустой календарь-план.
 export function buildHistory(events: HabitEvent[] = [], now: Date = new Date()): HistoryWeek[] {
   const origin = startOfDay(firstEventDate(events) ?? now)
-  const marked = new Set(events.map((e) => hourKey(new Date(e.createdAt))))
+  const groups = groupByHour(events)
 
   // Прошедшие недели (от первой активности до текущей) + недели вперёд.
   const daysSpan = Math.floor((startOfDay(now).getTime() - origin.getTime()) / DAY_MS)
@@ -117,7 +142,7 @@ export function buildHistory(events: HabitEvent[] = [], now: Date = new Date()):
     for (let d = 0; d < 7; d++) {
       const day = new Date(origin)
       day.setDate(origin.getDate() + w * 7 + d)
-      days.push(buildDay(day, now, marked))
+      days.push(buildDay(day, now, groups))
     }
     result.push({
       index: w + 1,

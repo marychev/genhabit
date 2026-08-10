@@ -2,20 +2,14 @@
 // а не с конкретным хранилищем. Сейчас — localStorage; позже за тем же
 // интерфейсом можно подключить IndexedDB, нативный SQLite (мобилка) или бэкенд.
 
-import { dateKey } from './time'
-
 export interface HabitEvent {
   id: string
   createdAt: string // ISO 8601 (UTC)
+  note?: string // необязательный комментарий к отметке
 }
 
-// События, попавшие в конкретный час указанного дня.
-export function eventsInHour(events: HabitEvent[], date: Date, hour: number): HabitEvent[] {
-  return events.filter((e) => {
-    const d = new Date(e.createdAt)
-    return dateKey(d) === dateKey(date) && d.getHours() === hour
-  })
-}
+// Поля события, которые можно менять (всё кроме id).
+export type HabitEventPatch = Partial<Omit<HabitEvent, 'id'>>
 
 // Интерфейс намеренно асинхронный: localStorage синхронный, но IndexedDB/
 // SQLite/сеть — нет. Так замену движка не придётся переписывать в UI.
@@ -23,6 +17,7 @@ export interface EventsRepository {
   list(): Promise<HabitEvent[]>
   add(createdAt?: Date): Promise<HabitEvent>
   remove(id: string): Promise<void>
+  update(id: string, patch: HabitEventPatch): Promise<void>
 }
 
 const STORAGE_KEY = 'genhabit.events'
@@ -45,6 +40,10 @@ export class LocalEventsRepository implements EventsRepository {
 
   async remove(id: string): Promise<void> {
     writeAll(readAll().filter((e) => e.id !== id))
+  }
+
+  async update(id: string, patch: HabitEventPatch): Promise<void> {
+    writeAll(readAll().map((e) => (e.id === id ? { ...e, ...patch } : e)))
   }
 }
 

@@ -14,15 +14,13 @@ import './DayDetailPage.css'
 export default function DayDetailPage() {
   const { dayKey = '' } = useParams()
   const navigate = useNavigate()
-  const { lastEvent, events, toggleHour } = useEvents()
+  const { lastEvent, events, addHour, remove, update } = useEvents()
 
   const day = useMemo(() => buildDayByKey(dayKey, events), [dayKey, events])
   const lastAt = lastEvent ? hhmm(new Date(lastEvent.createdAt)) : '—'
 
   const [edit, setEdit] = useState(false)
   const [menu, setMenu] = useState(false)
-
-  const markedCount = day ? day.hours.filter((s) => s === 'marked').length : 0
 
   return (
     <Screen className="day-detail">
@@ -35,20 +33,40 @@ export default function DayDetailPage() {
           <section className="level">
             <h1>{longDate(day.date)}</h1>
             <p>
-              Отметок за день: <b>{markedCount}</b>
+              Отметок за день: <b>{day.counts.filter(Boolean).length}</b>
             </p>
           </section>
 
           <div className="hours-grid">
-            {day.hours.map((state, h) => (
-              <div key={h} className={`hour-cell hour-cell--${state}`}>
-                {state === 'marked' ? (
-                  <span className="hour-cell__mark crossmark" aria-hidden />
-                ) : (
-                  <span className="hour-cell__time">{pad2(h)}:00</span>
-                )}
-              </div>
-            ))}
+            {day.hours.map((state, h) => {
+              // Комментарии этого часа («ЧЧ:ММ — текст») — для тултипа при наведении.
+              const notes = day.eventsByHour[h].filter((e) => e.note)
+              return (
+                <div
+                  key={h}
+                  className={`hour-cell hour-cell--${state}${notes.length ? ' has-notes' : ''}`}
+                >
+                  {state === 'marked' ? (
+                    <span className="hour-cell__mark crossmark" aria-hidden>
+                      {day.counts[h] > 1 && (
+                        <span className="hour-cell__count count-badge">{day.counts[h]}</span>
+                      )}
+                    </span>
+                  ) : (
+                    <span className="hour-cell__time">{pad2(h)}:00</span>
+                  )}
+                  {notes.length > 0 && (
+                    <span className="hour-cell__tip" role="tooltip">
+                      {notes.map((e) => (
+                        <span key={e.id}>
+                          {hhmm(new Date(e.createdAt))} — {e.note}
+                        </span>
+                      ))}
+                    </span>
+                  )}
+                </div>
+              )
+            })}
           </div>
 
           <div className="day-detail__actions">
@@ -60,7 +78,9 @@ export default function DayDetailPage() {
           <DayEditor
             open={edit}
             day={day}
-            onToggle={(h) => toggleHour(day.date, h)}
+            onAdd={(h) => addHour(day.date, h)}
+            onRemove={remove}
+            onUpdate={update}
             onClose={() => setEdit(false)}
           />
         </>

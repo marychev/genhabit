@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useState } from 'react'
-import { eventsRepo, eventsInHour, type HabitEvent } from '../data/events'
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import { eventsRepo, type HabitEvent, type HabitEventPatch } from '../data/events'
 
 // Доступ к «крестикам» из React: загружает список и умеет добавлять новый.
 export function useEvents() {
@@ -26,25 +26,33 @@ export function useEvents() {
     setEvents((prev) => prev.filter((e) => e.id !== id))
   }, [])
 
-  // Переключить отметку часа: если события в этом часу есть — снять все,
-  // иначе поставить одну на начало часа (HH:00). Политика «что значит отметить
-  // час» живёт здесь, в доменном слое, а не в UI.
-  const toggleHour = useCallback(
+  // Изменить отметку: время (createdAt) и/или комментарий (note).
+  const update = useCallback(async (id: string, patch: HabitEventPatch) => {
+    await eventsRepo.update(id, patch)
+    setEvents((prev) => prev.map((e) => (e.id === id ? { ...e, ...patch } : e)))
+  }, [])
+
+  // Добавить отметку в конкретный час дня (на начало часа, HH:00). В одном часу
+  // может быть несколько отметок — они не перезаписывают друг друга.
+  const addHour = useCallback(
     async (date: Date, hour: number) => {
-      const ids = eventsInHour(events, date, hour).map((e) => e.id)
-      if (ids.length) {
-        await Promise.all(ids.map(remove))
-      } else {
-        const at = new Date(date)
-        at.setHours(hour, 0, 0, 0)
-        await add(at)
-      }
+      const at = new Date(date)
+      at.setHours(hour, 0, 0, 0)
+      return add(at)
     },
-    [events, add, remove],
+    [add],
   )
 
-  // Последняя отметка — считаем в одном месте (нужна и для истории, и для трекера).
-  const lastEvent = events.length ? events[events.length - 1] : null
+  // Последняя отметка — самая поздняя по времени (не по порядку добавления:
+  // отметки задним числом через редактор дописываются в конец массива).
+  // createdAt — ISO 8601 в UTC, поэтому сравнение строк даёт верный порядок.
+  const lastEvent = useMemo(
+    () =>
+      events.length
+        ? events.reduce((latest, e) => (e.createdAt > latest.createdAt ? e : latest))
+        : null,
+    [events],
+  )
 
-  return { events, add, remove, toggleHour, lastEvent }
+  return { events, add, remove, update, addHour, lastEvent }
 }

@@ -8,11 +8,11 @@ COMPOSE := docker compose
 ## up: собрать и запустить все сервисы (фронт + бэк)
 .PHONY: up
 up:
-	$(COMPOSE) up --build
+	$(COMPOSE) up -d
 
-## up-d: то же, но в фоне
-.PHONY: up-d
-up-d:
+## up-b: то же, но в фоне
+.PHONY: up-b
+up-b:
 	$(COMPOSE) up --build -d
 
 ## back: поднять фронт + запаркованный бэкенд (Go/SQLite), для работы с синхронизацией

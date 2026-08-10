@@ -63,6 +63,62 @@
   --x-len: 24px;
   --x-weight: 2.5px;
 }
+/* Счётчик отметок за час (>1) — смещение/размер поверх примитива .count-badge. */
+.hour-cell__count { top: -10px; right: -12px; font-size: 12px; }
+
+/* Час с комментариями: подсказка-«точка» снизу + курсор-помощь. */
+.hour-cell.has-notes { cursor: help; }
+.hour-cell.has-notes::after {
+  content: '';
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--danger);
+}
+
+/* Тултип с комментариями — над кружком, появляется при наведении. */
+.hour-cell__tip {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: max-content;
+  max-width: 220px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--ink);
+  color: #fff;
+  font-size: 12px;
+  line-height: 1.35;
+  text-align: left;
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.12s ease, transform 0.12s ease;
+}
+.hour-cell__tip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 6px solid transparent;
+  border-top-color: var(--ink);
+}
+.hour-cell.has-notes:hover .hour-cell__tip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
 
 .day-detail__actions {
   margin-top: 28px;

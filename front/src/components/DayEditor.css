@@ -26,7 +26,7 @@
   cursor: pointer;
   transition: background 0.12s, border-color 0.12s;
 }
-.hour-row + .hour-row { border-top: 1px solid var(--line); }
+.day-editor__hours > li + li { border-top: 1px solid var(--line); }
 .hour-row:hover:not(:disabled) { background: var(--accent-weak); border-color: transparent; }
 .hour-row:disabled { cursor: default; color: var(--ink-soft); opacity: 0.55; }
 
@@ -71,3 +71,77 @@
   box-shadow: inset 0 0 0 1px var(--danger);
   --x-len: 14px;
 }
+/* Счётчик отметок за час (>1) — смещение/размер поверх примитива .count-badge. */
+.hour-row__count { top: -6px; right: -7px; font-size: 11px; }
+
+/* Раскрытый час: список отметок (время каждой) + «добавить ещё». */
+.hour-events {
+  list-style: none;
+  margin: 0;
+  padding: 4px 12px 12px 12px;
+}
+.hour-event {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 4px;
+}
+.hour-event + .hour-event { border-top: 1px solid var(--line); }
+
+/* Верхняя строка отметки: время слева, удаление справа. */
+.hour-event__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* Поле времени и комментария — единый вид полей ввода. */
+.hour-event__time,
+.hour-event__note {
+  font: inherit;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+}
+.hour-event__time { font-variant-numeric: tabular-nums; }
+.hour-event__note { width: 100%; }
+.hour-event__time:focus,
+.hour-event__note:focus { outline: none; border-color: var(--accent); }
+.hour-event__note::placeholder { color: var(--ink-soft); }
+
+/* Удалить конкретную отметку — красный «×» в круге-призраке. */
+.hour-event__del {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-content: center;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--danger);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+.hour-event__del:hover:not(:disabled) { border-color: var(--danger); background: var(--danger-weak); }
+.hour-event__del:disabled { cursor: default; opacity: 0.5; }
+
+.hour-events__add {
+  margin-top: 8px;
+  width: 100%;
+  padding: 10px;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.hour-events__add:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-weak); }
+.hour-events__add:disabled { cursor: default; opacity: 0.5; }

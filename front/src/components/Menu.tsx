@@ -51,12 +51,19 @@ const IC = {
       <path d="M12 8h.01" />
     </>
   ),
+  book: (
+    <>
+      <path d="M4 5a2 2 0 0 1 2-2h6v16H6a2 2 0 0 0-2 2V5Z" />
+      <path d="M20 5a2 2 0 0 0-2-2h-6v16h6a2 2 0 0 1 2 2V5Z" />
+    </>
+  ),
 }
 
 // Навигация. «Статистику» пока не показываем. Пункты без `to` — заглушки «скоро».
 const NAV: NavItem[] = [
   { title: 'Главная', sub: 'Таймер и текущее действие', to: '/app', icon: IC.clock },
   { title: 'История', sub: 'Дни и часы отметок', to: '/history', icon: IC.history },
+  { title: 'Полезное', sub: 'Статьи и философия проекта', to: '/library', icon: IC.book },
   { title: 'Уровни', sub: 'Как ужесточаются лимиты', icon: IC.levels },
   { title: 'Настройки', sub: 'Промежуток, уведомления', icon: IC.settings },
 ]
