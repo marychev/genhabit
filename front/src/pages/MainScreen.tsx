@@ -14,7 +14,8 @@ import './MainScreen.css'
 // открыть материал «вместо сигареты». Собран из общих компонентов.
 const CARDS = 1 // временно: сколько карточек-заглушек показать
 const REDIRECT_DELAY_MS = 2000 // пауза после отметки перед переходом в историю
-const COOLDOWN_MS = 10 * 60 * 1000 // блокировка кнопки от прошлой отметки (10 мин)
+// TODO: будет увеличиваться с каждым уровнем
+const COOLDOWN_MS = 30 * 60 * 1000 // блокировка кнопки от прошлой отметки (10 мин)
 
 export default function MainScreen() {
   const { add, lastEvent } = useEvents()

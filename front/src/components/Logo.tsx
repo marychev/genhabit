@@ -2,7 +2,8 @@ import './Logo.css'
 
 type LogoSize = 'md' | 'lg'
 
-// Фирменный знак GenHabit: лист-«дыхание» как метафора здоровья.
+// Фирменный знак GenHabit: сфера отпускает всё меньшие кружки над волнами —
+// освобождение от привычки и плавный переход к свободе.
 export default function Logo({ size = 'md' }: { size?: LogoSize }) {
   return (
     <div className={`logo-badge logo-badge--${size}`}>
@@ -14,8 +15,11 @@ export default function Logo({ size = 'md' }: { size?: LogoSize }) {
         strokeLinecap="round"
         strokeLinejoin="round"
       >
-        <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
-        <path d="M2 21c0-3 1.85-5.36 5.08-6" />
+        <circle cx="9.5" cy="12.4" r="5.3" />
+        <circle cx="15.2" cy="7.4" r="1.7" fill="currentColor" stroke="none" />
+        <circle cx="18.6" cy="4.4" r="1.1" fill="currentColor" stroke="none" />
+        <circle cx="20.9" cy="2.2" r="0.65" fill="currentColor" stroke="none" />
+        <path d="M2 19 Q4 18.4 6 19 T10 19 T14 19 T18 19 T22 19" />
       </svg>
     </div>
   )

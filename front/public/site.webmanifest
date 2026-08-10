@@ -1,0 +1,15 @@
+{
+  "name": "GenHabit",
+  "short_name": "GenHabit",
+  "description": "Трекер привычки: отмечай действие и постепенно возвращай контроль.",
+  "lang": "ru",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f5f7f8",
+  "theme_color": "#9b78d9",
+  "icons": [
+    { "src": "/favicon.svg", "type": "image/svg+xml", "sizes": "any", "purpose": "any" },
+    { "src": "/pwa-192.png", "type": "image/png", "sizes": "192x192", "purpose": "any maskable" },
+    { "src": "/pwa-512.png", "type": "image/png", "sizes": "512x512", "purpose": "any maskable" }
+  ]
+}
