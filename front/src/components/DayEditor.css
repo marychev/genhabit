@@ -1,0 +1,73 @@
+/* Редактор дня: список 24 часов внутри универсальной модалки. */
+
+.day-editor__hint {
+  margin: 0 0 14px;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.day-editor__hours {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Строка часа — на всю ширину, время слева, состояние справа. */
+.hour-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 12px 12px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background 0.12s, border-color 0.12s;
+}
+.hour-row + .hour-row { border-top: 1px solid var(--line); }
+.hour-row:hover:not(:disabled) { background: var(--accent-weak); border-color: transparent; }
+.hour-row:disabled { cursor: default; color: var(--ink-soft); opacity: 0.55; }
+
+.hour-row__time {
+  font-size: 15px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Правый бок: кружок-состояние. */
+.hour-row__state {
+  display: grid;
+  place-content: center;
+  width: 28px;
+  height: 28px;
+}
+
+/* Пустой час — «+» в круге-призраке (приглашение отметить). */
+.hour-row__add {
+  display: grid;
+  place-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px dashed var(--line);
+  font-size: 18px;
+  line-height: 1;
+  color: var(--ink-soft);
+}
+.hour-row:hover:not(:disabled) .hour-row__add {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Отмеченный час — красный крестик (.crossmark) в мягком круге. */
+.hour-row.is-marked { background: var(--danger-weak); }
+.hour-row__mark {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--danger);
+  --x-len: 14px;
+}

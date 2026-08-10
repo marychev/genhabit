@@ -81,6 +81,20 @@ a { color: inherit; }
 }
 .icon-btn:hover { border-color: var(--accent); color: var(--accent); }
 
+/* --- Красный крест «крестика» — общий примитив. Размер задаётся переменными:
+   --x-len (длина полосок), --x-weight (толщина). Наносится на позиционированный
+   элемент нужного размера (кружок часа в истории/редакторе/детальной странице). */
+.crossmark { position: relative; }
+.crossmark::before,
+.crossmark::after {
+  content: '';
+  position: absolute; left: 50%; top: 50%;
+  width: var(--x-len, 14px); height: var(--x-weight, 2px);
+  border-radius: 2px; background: var(--danger);
+}
+.crossmark::before { transform: translate(-50%, -50%) rotate(45deg); }
+.crossmark::after  { transform: translate(-50%, -50%) rotate(-45deg); }
+
 /* --- Временная ссылка-напоминалка (мелким текстом) — открыть модалку-подсказку --- */
 .dev-hint-link {
   align-self: flex-start;

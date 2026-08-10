@@ -4,18 +4,21 @@ import './Topbar.css'
 interface TopbarProps {
   lastAt: string // «Прошлый раз в …» (— если ещё не было)
   onMenu?: () => void
+  onBack?: () => void // если задан — левая кнопка «назад» вместо «закрыть»
 }
 
-// Верхняя панель приложения: «Прошлый раз в» + закрыть приложение + меню.
-// Общая для главного экрана и истории.
-export default function Topbar({ lastAt, onMenu }: TopbarProps) {
+// Верхняя панель приложения: «Прошлый раз в» + закрыть приложение (или «назад»)
+// + меню. Общая для главного экрана, истории и детальной страницы дня.
+export default function Topbar({ lastAt, onMenu, onBack }: TopbarProps) {
+  // Левая кнопка: «назад» (если задан onBack) или «закрыть приложение».
+  const back = !!onBack
   return (
     <header className="topbar">
       <button
         className="icon-btn"
         type="button"
-        aria-label="Закрыть приложение"
-        onClick={() => void exitApp()}
+        aria-label={back ? 'Назад' : 'Закрыть приложение'}
+        onClick={back ? onBack : () => void exitApp()}
       >
         <svg
           width="20"
@@ -25,8 +28,9 @@ export default function Topbar({ lastAt, onMenu }: TopbarProps) {
           stroke="currentColor"
           strokeWidth="2"
           strokeLinecap="round"
+          strokeLinejoin="round"
         >
-          <path d="M6 6l12 12M18 6L6 18" />
+          <path d={back ? 'M15 18l-6-6 6-6' : 'M6 6l12 12M18 6L6 18'} />
         </svg>
       </button>
       <div className="last-time">

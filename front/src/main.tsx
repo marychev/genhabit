@@ -4,6 +4,7 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import WelcomePage from './pages/WelcomePage'
 import MainScreen from './pages/MainScreen'
 import HistoryPage from './pages/HistoryPage'
+import DayDetailPage from './pages/DayDetailPage'
 import './styles/global.css'
 
 // Личное офлайн-приложение: без аккаунтов. Экраны входа/регистрации
@@ -15,6 +16,7 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
         <Route path="/" element={<WelcomePage />} />
         <Route path="/app" element={<MainScreen />} />
         <Route path="/history" element={<HistoryPage />} />
+        <Route path="/history/:dayKey" element={<DayDetailPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>

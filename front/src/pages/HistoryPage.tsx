@@ -49,14 +49,23 @@ export default function HistoryPage() {
             </div>
 
             {week.days.map((day) => (
-              <div className="day" key={day.key}>
+              <button
+                type="button"
+                className="day"
+                key={day.key}
+                onClick={() => navigate(`/history/${day.key}`)}
+              >
                 <div className={`date${day.isToday ? ' today' : ''}`}>{day.label}</div>
                 <div className="track">
                   {day.hours.map((state, h) => (
-                    <span key={h} className={`hour hour--${state}`} title={`${pad2(h)}:00`} />
+                    <span
+                      key={h}
+                      className={`hour hour--${state}${state === 'marked' ? ' crossmark' : ''}`}
+                      title={`${pad2(h)}:00`}
+                    />
                   ))}
                 </div>
-              </div>
+              </button>
             ))}
           </section>
         ))}
@@ -76,9 +85,10 @@ export default function HistoryPage() {
         onClose={finishHint}
         title="Как это работает"
         text={
-          'Тут ты сможешь видеть и контролировать свой процесс. Пока он чистый. ' +
-          'Мы начнём с 0-го уровня: всю неделю, когда будешь курить, просто нажимай кнопку "Действие: Курить" — ' +
-          'это зафиксирует свершение привычки. Подробнее в статье "Философии проекта".'
+          'Здесь вы можете отслеживать и контролировать свой процесс. ' + 
+          'Постепенно мы будем стараться увеличивать интервалы между действиями. ' +
+          'И со временем мы даже поможем вам полностью избавиться от вредной привычки. '+
+          'Подробнее см. статью «Философия проекта».'
         }
         actionLabel="Далее"
         onAction={() => {

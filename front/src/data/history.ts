@@ -9,6 +9,7 @@ export type HourState = 'marked' | 'past' | 'future'
 
 export interface DayHistory {
   key: string // ISO-дата (yyyy-mm-dd) — стабильный ключ для React
+  date: Date // начало суток — источник даты для заголовка/новых отметок
   label: string // dd.mm
   isToday: boolean
   hours: HourState[] // ровно 24
@@ -51,10 +52,32 @@ function buildDay(day: Date, now: Date, marked: Set<string>): DayHistory {
   }
   return {
     key,
+    date: new Date(day),
     label: `${pad2(day.getDate())}.${pad2(day.getMonth() + 1)}`,
     isToday: sameDay(day, now),
     hours,
   }
+}
+
+// Разбор ключа "yyyy-mm-dd" в дату (начало суток). null — если ключ битый.
+function parseDayKeyDate(key: string): Date | null {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(key)
+  if (!m) return null
+  const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]))
+  return Number.isNaN(d.getTime()) ? null : d
+}
+
+// Один день по ключу (yyyy-mm-dd) с наложенными крестиками — для детальной
+// страницы дня (маршрут /history/:dayKey переживает перезагрузку).
+export function buildDayByKey(
+  key: string,
+  events: HabitEvent[] = [],
+  now: Date = new Date(),
+): DayHistory | null {
+  const day = parseDayKeyDate(key)
+  if (!day) return null
+  const marked = new Set(events.map((e) => hourKey(new Date(e.createdAt))))
+  return buildDay(day, now, marked)
 }
 
 export interface HistoryWeek {

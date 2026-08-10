@@ -1,0 +1,69 @@
+/* Детальная страница дня: 24 часа как кружки-циферблаты.
+   Переиспользует общий каркас (Screen/Topbar/.level) из global.css. */
+
+.day-detail__empty {
+  margin-top: 40px;
+  text-align: center;
+  color: var(--ink-soft);
+}
+
+/* Сетка часов: авто-раскладка, ячейки — круги одинакового размера. */
+.hours-grid {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+  gap: 12px;
+  justify-items: center;
+}
+
+.hour-cell {
+  position: relative;
+  width: 100%;
+  max-width: 72px;
+  aspect-ratio: 1;
+  display: grid;
+  place-content: center;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  background: var(--surface);
+}
+
+.hour-cell__time {
+  font-size: 14px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.5px;
+}
+
+/* Впереди (серый) — приглушённое застывшее время. */
+.hour-cell--future {
+  border-color: var(--line);
+}
+.hour-cell--future .hour-cell__time {
+  color: var(--dot-empty);
+}
+
+/* Прошло без отметки (зелёный) — застывшее «13:00». */
+.hour-cell--past {
+  border-color: var(--past);
+  background: var(--past-weak);
+}
+.hour-cell--past .hour-cell__time {
+  color: var(--past);
+}
+
+/* Действие совершено (красный) — крестик поверх круга. */
+.hour-cell--marked {
+  border-color: var(--danger);
+  background: var(--danger-weak);
+}
+.hour-cell__mark {
+  width: 22px;
+  height: 22px;
+  --x-len: 24px;
+  --x-weight: 2.5px;
+}
+
+.day-detail__actions {
+  margin-top: 28px;
+}
