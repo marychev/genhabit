@@ -19,6 +19,7 @@ export interface EventsRepository {
   remove(id: string): Promise<void>
   update(id: string, patch: HabitEventPatch): Promise<void>
   clear(): Promise<void> // удалить все отметки (сброс прогресса)
+  replaceAll(events: HabitEvent[]): Promise<void> // заменить всё (импорт бэкапа)
 }
 
 const STORAGE_KEY = 'genhabit.events'
@@ -53,6 +54,10 @@ export class LocalEventsRepository implements EventsRepository {
     } catch {
       // хранилище недоступно — переживём
     }
+  }
+
+  async replaceAll(events: HabitEvent[]): Promise<void> {
+    writeAll(events)
   }
 }
 

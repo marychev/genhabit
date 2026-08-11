@@ -47,15 +47,22 @@
   color: var(--accent);
 }
 
-/* Строка-кнопка опасного действия (сброс прогресса). */
-.set-row--danger {
+/* Строка-кнопка/ссылка действия (экспорт/импорт/сброс/почта) — сброс стилей. */
+.set-row--button {
   width: 100%;
   border: 0;
   background: none;
   text-align: left;
   cursor: pointer;
   font: inherit;
+  color: inherit;
+  text-decoration: none;
 }
+.set-row--button:hover {
+  background: var(--accent-weak);
+}
+
+/* Опасное действие (сброс) — красный заголовок и красная подсветка. */
 .set-row--danger .set-row__title {
   color: var(--danger);
 }
