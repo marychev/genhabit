@@ -12,7 +12,7 @@ import './MainScreen.css'
 
 // Главный экран действия: отметить «крестик», увидеть сколько прошло,
 // открыть материал «вместо сигареты». Собран из общих компонентов.
-const CARDS = 1 // временно: сколько карточек-заглушек показать
+// const CARDS = 1 // временно: сколько карточек-заглушек показать
 const REDIRECT_DELAY_MS = 2000 // пауза после отметки перед переходом в историю
 // TODO: будет увеличиваться с каждым уровнем
 const COOLDOWN_MS = 30 * 60 * 1000 // блокировка кнопки от прошлой отметки (10 мин)
@@ -66,7 +66,7 @@ export default function MainScreen() {
         </div>
       </section>
 
-      <section className="cards">
+      {/* <section className="cards">
         <div className="cards-inner">
           <div className="card-list">
             {Array.from({ length: CARDS }).map((_, i) => (
@@ -77,7 +77,7 @@ export default function MainScreen() {
           </div>
           <div className="more">Дальше …</div>
         </div>
-      </section>
+      </section> */}
 
       {/* Ссылка-онбординг (заглушка) — открывает модалку-подсказку. */}
       <button type="button" className="dev-hint-link" onClick={() => setHint(true)}>

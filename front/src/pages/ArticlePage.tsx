@@ -27,6 +27,8 @@ export default function ArticlePage() {
           meta={article.meta}
           lead={article.lead}
           body={article.body}
+          image={article.image}
+          imageAlt={article.title}
         />
       ) : (
         <section className="level">

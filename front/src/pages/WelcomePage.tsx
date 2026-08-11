@@ -1,4 +1,5 @@
 import { Screen, Logo, Button } from '../components'
+import { isOnboarded } from '../data/onboarding'
 import './WelcomePage.css'
 
 const STEPS = [
@@ -21,6 +22,8 @@ const STEPS = [
 ]
 
 export default function WelcomePage() {
+  // Уже заходили на главный экран — значит начали работать: предлагаем «Продолжить».
+  const started = isOnboarded('main')
   return (
     <Screen className="welcome">
       <section className="hero">
@@ -32,12 +35,9 @@ export default function WelcomePage() {
       </section>
 
       <section className="about">
-        <p>Мы часто становимся заложниками наших вредных привычек. Самая известная — курение.
-          Если ты задумался о том, чтоб снизить количество сигарет или бросить совсем — мы с тобой!
-          Данное приложение поможет тебе понять процесс, взять его под контроль. 
-        </p>
-        <p>
-          Ты помнишь, всё начиналось с одной лишь сигареты. Это одна сигарета теперь поможет нам вернуть все как было.
+        <p>Мы часто становимся заложниками своих вредных привычек. 
+          Самая известная из них — курение. Если вы подумываете о том, чтобы сократить количество выкуриваемых сигарет или бросить курить совсем, это приложение для вас! 
+          Оно поможет вам увидеть этот процесс, понять его и взять привычку под контроль. 
         </p>
       </section>
 
@@ -54,7 +54,7 @@ export default function WelcomePage() {
 
       <section className="actions">
         <Button to="/app" variant="primary" size="lg">
-          Начать
+          {started ? 'Продолжить' : 'Начать'}
         </Button>
       </section>
     </Screen>

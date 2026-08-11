@@ -20,7 +20,7 @@ export default function LibraryPage() {
 
       <section className="level">
         <h1>Полезное</h1>
-        <p>Помощь, философия проекта и статьи о привычке.</p>
+        <p>Помощь, философия проекта и статьи.</p>
       </section>
 
       <nav className="lib-list">

@@ -6,27 +6,28 @@ interface MaterialProps {
   meta?: string // «Партнёрский материал · 3 мин чтения»
   lead?: string // короткое вступление
   body?: string[] // абзацы основного текста
+  image?: string // обложка; по умолчанию — фирменная заглушка
+  imageAlt?: string
 }
+
+// Обложка по умолчанию — фирменная лавандовая заглушка из public/.
+const DEFAULT_IMAGE = '/article-cover.svg'
 
 // Контент материала/рекомендации внутри модалки. Сейчас — плейсхолдер;
 // позже те же пропсы придут из бэкенда.
-export default function Material({ eyebrow = 'Рекомендация', title, meta, lead, body = [] }: MaterialProps) {
+export default function Material({
+  eyebrow = 'Рекомендация',
+  title,
+  meta,
+  lead,
+  body = [],
+  image = DEFAULT_IMAGE,
+  imageAlt = '',
+}: MaterialProps) {
   return (
     <article className="material">
-      <div className="material__media" aria-hidden>
-        <svg
-          width="40"
-          height="40"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.6"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <rect x="3" y="5" width="18" height="14" rx="2" />
-          <path d="M7 10h10M7 14h6" />
-        </svg>
+      <div className="material__media">
+        <img className="material__img" src={image} alt={imageAlt} loading="lazy" />
       </div>
 
       <div className="material__eyebrow">{eyebrow}</div>

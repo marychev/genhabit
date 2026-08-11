@@ -5,9 +5,13 @@
   border-radius: var(--radius-sm);
   background: var(--accent-weak);
   border: 1px solid var(--line);
-  display: grid;
-  place-content: center;
-  color: var(--accent);
+  overflow: hidden;
+}
+.material__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .material__eyebrow {

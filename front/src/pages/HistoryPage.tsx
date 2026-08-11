@@ -94,11 +94,6 @@ export default function HistoryPage() {
           'И со временем мы даже поможем вам полностью избавиться от вредной привычки. '+
           'Подробнее см. статью «Философия проекта».'
         }
-        actionLabel="Далее"
-        onAction={() => {
-          finishHint()
-          navigate('/app')
-        }}
       />
     </Screen>
   )
