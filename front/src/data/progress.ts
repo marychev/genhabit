@@ -1,13 +1,14 @@
 // Прогресс по уровням: какой уровень сейчас, можно ли перейти на следующий.
 // Текущий уровень и дату его начала храним в localStorage (как события). Переход
 // ручной: пользователь сам жмёт «Перейти», когда готов; кнопка разблокируется,
-// когда выполнено правило уровня (см. evaluateLevel / canAdvance).
+// когда выполнено правило уровня (см. evaluateLevel / levelStatus).
 import { LEVELS, LEVEL_COUNT, type Level } from './levels'
 import type { HabitEvent } from './events'
 import { dateKey } from './time'
 
 const KEY = 'genhabit.level'
 const KEY_START = 'genhabit.level.startedAt' // ISO-дата начала текущего уровня
+const KEY_OFFERED = 'genhabit.level.advanceOffered' // индекс уровня, для которого уже показали окно перехода
 
 function clampIndex(n: number): number {
   if (!Number.isFinite(n)) return 0
@@ -55,6 +56,27 @@ export function resetLevel(): void {
   try {
     localStorage.removeItem(KEY)
     localStorage.removeItem(KEY_START)
+    localStorage.removeItem(KEY_OFFERED)
+  } catch {
+    // переживём
+  }
+}
+
+// Показывали ли уже окно «уровень пройден» для этого уровня. Нужно, чтобы окно
+// не выскакивало на каждое нажатие кнопки, пока уровень остаётся пройденным.
+// При переходе на новый уровень флаг хранит старый индекс → для нового уровня
+// вернёт false, и окно снова покажется, когда тот будет пройден.
+export function isAdvanceOffered(levelIndex: number): boolean {
+  try {
+    return localStorage.getItem(KEY_OFFERED) === String(levelIndex)
+  } catch {
+    return false
+  }
+}
+
+export function markAdvanceOffered(levelIndex: number): void {
+  try {
+    localStorage.setItem(KEY_OFFERED, String(levelIndex))
   } catch {
     // переживём
   }
@@ -76,18 +98,28 @@ function firstEventTime(events: HabitEvent[]): number | null {
   return min
 }
 
-// Дни, «проваленные» по правилу уровня — ключи yyyy-mm-dd. Пока проверяем ТОЛЬКО
-// дневной лимит: день провален, если отметок за сутки больше maxPerDay (для
-// «Свободы» maxPerDay=0 — любая отметка провал). Минимальная пауза (промежуток)
-// на прохождение уровня не влияет — она лишь блокирует кнопку после отметки.
-// Пустой день (0 отметок) — чистый.
-export function violatedDays(events: HabitEvent[], level: Level): Set<string> {
-  const bad = new Set<string>()
+// Число отметок по дням (ключ yyyy-mm-dd). Считается один раз и переиспользуется
+// для оценки нескольких уровней (см. getReachableIndex) — Map не зависит от уровня.
+function countPerDay(events: HabitEvent[]): Map<string, number> {
   const perDay = new Map<string, number>()
   for (const e of events) {
     const key = dateKey(new Date(e.createdAt))
     perDay.set(key, (perDay.get(key) ?? 0) + 1)
   }
+  return perDay
+}
+
+// Дни, «проваленные» по правилу уровня — ключи yyyy-mm-dd. Пока проверяем ТОЛЬКО
+// дневной лимит: день провален, если отметок за сутки больше maxPerDay (для
+// «Свободы» maxPerDay=0 — любая отметка провал). Минимальная пауза (промежуток)
+// на прохождение уровня не влияет — она лишь блокирует кнопку после отметки.
+// Пустой день (0 отметок) — чистый. Можно передать готовую карту perDay.
+export function violatedDays(
+  events: HabitEvent[],
+  level: Level,
+  perDay: Map<string, number> = countPerDay(events),
+): Set<string> {
+  const bad = new Set<string>()
   for (const [key, n] of perDay) if (n > level.maxPerDay) bad.add(key)
   return bad
 }
@@ -108,11 +140,12 @@ export function evaluateLevel(
   level: Level,
   from: number,
   now: number,
+  perDay?: Map<string, number>,
 ): LevelStatus {
   const isLast = level.level >= LEVEL_COUNT - 1
   if (isLast) return { passed: false, cleanStreak: 0, chanceSpent: false, isLast }
 
-  const bad = violatedDays(events, level)
+  const bad = violatedDays(events, level, perDay)
   const end = startOfDay(now)
   end.setDate(end.getDate() - 1) // вчера — последний завершённый день
   const cur = startOfDay(from)
@@ -133,15 +166,63 @@ export function evaluateLevel(
   return { passed: streak >= level.holdDays, cleanStreak: streak, chanceSpent, isLast }
 }
 
-// Статус текущего уровня для UI: точка отсчёта — дата начала уровня из хранилища,
-// а для «Старта» (даты ещё нет) — день первой активности.
-export function levelStatus(events: HabitEvent[], level: Level, now: Date = new Date()): LevelStatus {
+// Точка отсчёта окна прохождения: дата начала текущего уровня из хранилища, а для
+// «Старта» (даты ещё нет) — день первой активности. Общая для levelStatus и перескока.
+function levelWindowStart(events: HabitEvent[], now: number): number {
   const started = getLevelStartedAt()
-  const from = started != null ? new Date(started).getTime() : firstEventTime(events) ?? now.getTime()
-  return evaluateLevel(events, level, from, now.getTime())
+  return started != null ? new Date(started).getTime() : firstEventTime(events) ?? now
 }
 
-// Можно ли перейти на следующий уровень (для кнопки «Перейти»).
-export function canAdvance(events: HabitEvent[], level: Level): boolean {
-  return levelStatus(events, level).passed
+// Статус текущего уровня для UI.
+export function levelStatus(events: HabitEvent[], level: Level, now: Date = new Date()): LevelStatus {
+  return evaluateLevel(events, level, levelWindowStart(events, now.getTime()), now.getTime())
+}
+
+// Полная сводка прогресса по ТЕКУЩЕМУ уровню — для настроек и любых экранов,
+// где надо показать «где я сейчас»: выполнено ли условие перехода, серия чистых
+// дней, сколько ещё держать, потрачен ли шанс. Собрана поверх levelStatus.
+export interface LevelProgress {
+  level: Level // текущий уровень целиком (title, note, holdDays, maxPerDay …)
+  index: number // его индекс (0 — «Старт»)
+  canAdvance: boolean // условие выполнено — можно перейти на следующий
+  isLast: boolean // финальный уровень — переходить дальше некуда
+  cleanStreak: number // чистых дней подряд держится сейчас
+  daysLeft: number // сколько ещё держать (0, если условие уже выполнено)
+  chanceSpent: boolean // единственный шанс на сорванный день уже потрачен
+  percent: number // 0..100 — доля прогресса (cleanStreak / holdDays)
+}
+
+// Самый высокий уровень, правило которого УЖЕ выполнено текущим окном — то есть
+// человек курил заметно меньше лимита и может перескочить вперёд. Точка отсчёта —
+// та же, что у текущего уровня (дата начала / первая активность). Возвращает индекс
+// цели прыжка; равен текущему, если перескакивать некуда. В «Свободу» (финал)
+// перескочить нельзя — evaluateLevel для неё всегда passed=false (её берут вручную).
+export function getReachableIndex(events: HabitEvent[], now: Date = new Date()): number {
+  const current = getLevelIndex()
+  const from = levelWindowStart(events, now.getTime())
+  const perDay = countPerDay(events) // общий для всех уровней — считаем один раз
+  let target = current
+  for (let x = current + 1; x < LEVEL_COUNT; x++) {
+    if (evaluateLevel(events, LEVELS[x], from, now.getTime(), perDay).passed) target = x
+  }
+  return target
+}
+
+export function getLevelProgress(events: HabitEvent[], now: Date = new Date()): LevelProgress {
+  const index = getLevelIndex()
+  const level = LEVELS[index]
+  const status = levelStatus(events, level, now)
+  const holdDays = level.holdDays
+  const daysLeft = status.passed ? 0 : Math.max(0, holdDays - status.cleanStreak)
+  const percent = holdDays > 0 ? Math.min(100, Math.round((status.cleanStreak / holdDays) * 100)) : 0
+  return {
+    level,
+    index,
+    canAdvance: status.passed,
+    isLast: status.isLast,
+    cleanStreak: status.cleanStreak,
+    daysLeft,
+    chanceSpent: status.chanceSpent,
+    percent,
+  }
 }

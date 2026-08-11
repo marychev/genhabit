@@ -75,6 +75,19 @@
   opacity: 0.75;
 }
 
+/* Доступные для перескока (правило уже выполнено) — зелёный акцент. */
+.lvl-card--reachable {
+  border-color: var(--past);
+  box-shadow: 0 0 0 3px var(--past-weak), var(--shadow);
+}
+.lvl-card--reachable .lvl-card__badge {
+  background: var(--past);
+}
+.lvl-card--reachable .lvl-card__state {
+  color: var(--past);
+  font-weight: 600;
+}
+
 /* Кнопка «Перейти» на текущей карточке (по умолчанию заблокирована). */
 .lvl-card__go {
   margin-top: 10px;
@@ -98,6 +111,12 @@
   border-color: var(--line);
   cursor: not-allowed;
 }
+/* Кнопка перескока — зелёная (в тон доступному уровню). */
+.lvl-card__go--jump {
+  background: var(--past);
+  border-color: var(--past);
+}
+
 .lvl-card__hint {
   margin-top: 6px;
   font-size: 12px;

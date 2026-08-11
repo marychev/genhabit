@@ -1,8 +1,8 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Screen, Topbar, Menu, HintModal } from '../components'
 import { LEVELS, LEVEL_COUNT } from '../data/levels'
-import { getLevelIndex, setLevelIndex, levelStatus } from '../data/progress'
+import { getLevelIndex, setLevelIndex, levelStatus, getReachableIndex } from '../data/progress'
 import { days } from '../data/plural'
 import { useEvents } from '../hooks/useEvents'
 import './LevelsPage.css'
@@ -20,20 +20,26 @@ export default function LevelsPage() {
   const [index, setIndex] = useState(getLevelIndex)
   const current = LEVELS[index]
   const isLast = index >= LEVEL_COUNT - 1
-  const status = levelStatus(events, current)
+  const status = useMemo(() => levelStatus(events, current), [events, current])
   const ready = status.passed
+
+  // Перескок: до какого уровня правило УЖЕ выполнено (курил меньше лимита).
+  // canJump — есть куда перескочить выше текущего.
+  const target = useMemo(() => getReachableIndex(events), [events, index])
+  const canJump = target > index
+  const jumpTarget = LEVELS[target]
 
   // Приглашение показываем, пока пользователь его не закрыл на этом уровне.
   const [dismissed, setDismissed] = useState(false)
-  const inviteOpen = ready && !dismissed
 
-  const advance = () => {
-    if (!ready || isLast) return
-    setIndex(setLevelIndex(index + 1))
+  // Переход/перескок на уровень t: уровни ниже t автоматически станут «пройден».
+  const jumpTo = (t: number) => {
+    setIndex(setLevelIndex(t))
     setDismissed(false)
   }
 
-  const state = (lvl: number) => (lvl < index ? 'done' : lvl === index ? 'current' : 'locked')
+  const state = (lvl: number) =>
+    lvl < index ? 'done' : lvl === index ? 'current' : lvl <= target ? 'reachable' : 'locked'
 
   return (
     <Screen className="levels">
@@ -58,7 +64,7 @@ export default function LevelsPage() {
                   <button
                     type="button"
                     className="lvl-card__go"
-                    onClick={advance}
+                    onClick={() => jumpTo(index + 1)}
                     disabled={!ready}
                     title={ready ? 'Перейти на следующий уровень' : 'Откроется, когда выполните условия уровня'}
                   >
@@ -71,10 +77,22 @@ export default function LevelsPage() {
                     {status.chanceSpent && ' · сорванный день, остался 1 шанс'}
                   </div>
                 )}
+
+                {st === 'reachable' && (
+                  <button
+                    type="button"
+                    className="lvl-card__go lvl-card__go--jump"
+                    onClick={() => jumpTo(lvl.level)}
+                    title="Правило этого уровня уже выполнено — перескочить сюда"
+                  >
+                    Перескочить сюда →
+                  </button>
+                )}
               </div>
               <div className="lvl-card__state">
                 {st === 'done' && '✓ пройден'}
                 {st === 'current' && 'сейчас'}
+                {st === 'reachable' && '↑ доступен'}
                 {st === 'locked' && '🔒'}
               </div>
             </div>
@@ -87,12 +105,16 @@ export default function LevelsPage() {
       <Menu open={menu} onClose={() => setMenu(false)} />
 
       <HintModal
-        open={inviteOpen}
+        open={(ready || canJump) && !dismissed}
         onClose={() => setDismissed(true)}
-        title="Готово к переходу!"
-        text={`Вы держите промежуток уровня уже ${days(current.holdDays)}. Готовы поднять планку и перейти на «${LEVELS[Math.min(index + 1, LEVEL_COUNT - 1)].title}»?`}
-        actionLabel="Перейти"
-        onAction={advance}
+        title={canJump ? 'Можно перескочить вперёд!' : 'Готово к переходу!'}
+        text={
+          canJump
+            ? `Вы держались заметно ниже лимита — правило «${jumpTarget.title}» уже выполнено. Можно перескочить сразу туда: пропущенные уровни отметятся пройденными.`
+            : `Вы держите промежуток уровня уже ${days(current.holdDays)}. Готовы поднять планку и перейти на «${LEVELS[index + 1].title}»?`
+        }
+        actionLabel={canJump ? `Перескочить на «${jumpTarget.title}»` : 'Перейти'}
+        onAction={() => jumpTo(canJump ? target : index + 1)}
       />
     </Screen>
   )

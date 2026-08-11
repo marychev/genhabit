@@ -1,10 +1,11 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Screen, Topbar, Menu } from '../components'
 import { dateKey } from '../data/time'
 import { eventsRepo } from '../data/events'
 import { resetOnboarding } from '../data/onboarding'
-import { getCurrentLevel, getLevelIndex, setLevelIndex, resetLevel } from '../data/progress'
+import { getLevelProgress, getLevelIndex, setLevelIndex, resetLevel } from '../data/progress'
+import { days } from '../data/plural'
 import { buildBackup, parseBackup } from '../data/backup'
 import { downloadFile, pickTextFile } from '../platform/backup'
 import { useEvents } from '../hooks/useEvents'
@@ -15,10 +16,12 @@ import './SettingsPage.css'
 // уведомления — добавим позже, когда за ними появится логика.
 export default function SettingsPage() {
   const navigate = useNavigate()
-  const { lastEvent } = useEvents()
+  const { lastEvent, events } = useEvents()
   const lastDate = lastEvent ? new Date(lastEvent.createdAt) : null
   const [menu, setMenu] = useState(false)
-  const level = getCurrentLevel()
+  // Сводка прогресса по текущему уровню: можно ли перейти, серия, сколько осталось.
+  const progress = useMemo(() => getLevelProgress(events), [events])
+  const level = progress.level
 
   // Экспорт: собираем бэкап (история + уровень) и отдаём файлом на скачивание.
   const exportData = async () => {
@@ -67,17 +70,43 @@ export default function SettingsPage() {
       <div className="set-panel">
         <div className="set-row">
           <div className="set-row__main">
-            <div className="set-row__title">Уровень</div>
-            <div className="set-row__sub">Управляется прогрессом</div>
-          </div>
-          <span className="set-row__value">{level.level}</span>
-        </div>
-        <div className="set-row">
-          <div className="set-row__main">
-            <div className="set-row__title">Текущая цель</div>
+            <div className="set-row__title">{level.title}</div>
             <div className="set-row__sub">{level.note}</div>
           </div>
+          <span className="set-row__value">{progress.index}</span>
         </div>
+
+        {progress.isLast ? (
+          <div className="set-row">
+            <div className="set-row__main">
+              <div className="set-row__title">Прогресс</div>
+              <div className="set-row__sub">Финальный уровень — «Свобода».</div>
+            </div>
+          </div>
+        ) : (
+          <div className="set-progress">
+            <div className="set-progress__head">
+              <span className="set-progress__title">Прогресс уровня</span>
+              <span className="set-progress__count">
+                {progress.cleanStreak} / {level.holdDays}
+              </span>
+            </div>
+            <div className="set-progress__bar">
+              <span
+                className={`set-progress__fill${progress.canAdvance ? ' set-progress__fill--done' : ''}`}
+                style={{ width: `${progress.percent}%` }}
+              />
+            </div>
+            <div className="set-progress__label">
+              {progress.canAdvance
+                ? '✓ Условие выполнено — можно перейти на следующий уровень'
+                : `Ещё ${days(progress.daysLeft)} чистых подряд`}
+            </div>
+            {progress.chanceSpent && !progress.canAdvance && (
+              <div className="set-progress__warn">Один день сорван — остался последний шанс</div>
+            )}
+          </div>
+        )}
       </div>
 
       <div className="set-section-title">Данные</div>

@@ -70,6 +70,53 @@
   background: var(--danger-weak);
 }
 
+/* Блок прогресса уровня внутри панели «Режим отказа». */
+.set-progress {
+  padding: 14px 16px;
+  border-top: 1px solid var(--line);
+}
+.set-progress__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.set-progress__title {
+  font-size: 15px;
+  font-weight: 600;
+}
+.set-progress__count {
+  font-weight: 700;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.set-progress__bar {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--accent-weak);
+  overflow: hidden;
+}
+.set-progress__fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+  transition: width 0.3s ease;
+}
+.set-progress__fill--done {
+  background: var(--past); /* зелёный — условие выполнено */
+}
+.set-progress__label {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+.set-progress__warn {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--danger);
+}
+
 .set-version {
   margin-top: 24px;
   text-align: center;

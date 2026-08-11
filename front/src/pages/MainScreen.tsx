@@ -1,12 +1,12 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Screen, Topbar, LevelHeader, ClockButton, Menu, Modal, Material, Button, HintModal } from '../components'
 import { useEvents } from '../hooks/useEvents'
 import { useNow } from '../hooks/useNow'
 import { useCooldown } from '../hooks/useCooldown'
-import { getCurrentLevel, levelStatus } from '../data/progress'
+import { getCurrentLevel, levelStatus, isAdvanceOffered, markAdvanceOffered } from '../data/progress'
 import { isOnboarded, markOnboarded } from '../data/onboarding'
-import { hhmm } from '../data/time'
+import { dateKey, hhmm } from '../data/time'
 import { formatElapsed } from '../data/duration'
 import './MainScreen.css'
 
@@ -23,14 +23,34 @@ export default function MainScreen() {
   const level = getCurrentLevel()
   const lastDate = lastEvent ? new Date(lastEvent.createdAt) : null
   const { locked, elapsedMs, durationMs } = useCooldown(lastDate ? lastDate.getTime() : null, level.cooldownMs)
-  const status = levelStatus(events, level)
+  // Пересчёт только при смене отметок/уровня/суток, а не на каждый тик useNow.
+  const status = useMemo(() => levelStatus(events, level, now), [events, level, dateKey(now)]) // eslint-disable-line react-hooks/exhaustive-deps
   const readyToAdvance = status.passed
+
+  // Окно «уровень пройден» — предложение перейти на следующий уровень.
+  const [advance, setAdvance] = useState(false)
+  const dismissAdvance = () => {
+    markAdvanceOffered(level.level)
+    setAdvance(false)
+  }
+  const goToLevels = () => {
+    markAdvanceOffered(level.level)
+    navigate('/levels')
+  }
 
   // Отметка действия: фиксируем крестик, показываем «Прошло 0 минут» и через
   // паузу уходим в историю — там час события помечается красным крестиком.
   const markAndGo = async () => {
     if (locked) return
     await add()
+    // TODO(триггер): прохождение уровня проверяем ТОЛЬКО при нажатии кнопки — это
+    // временно и не идеально: тот, кто уже бросил, кнопку может не нажимать вовсе.
+    // Правильнее — проверка при смене суток (00:00) / при открытии приложения.
+    // Оценка `status` считает завершённые дни, сегодняшняя отметка её не меняет.
+    if (readyToAdvance && !isAdvanceOffered(level.level)) {
+      setAdvance(true) // уровень пройден — предлагаем переход, в историю не уходим
+      return
+    }
     setTimeout(() => navigate('/history'), REDIRECT_DELAY_MS)
   }
   const [material, setMaterial] = useState(false)
@@ -113,6 +133,15 @@ export default function MainScreen() {
           'Если вы вдруг передумаете, не нажимайте кнопку — не записывайте это время. ' +
           'Кнопка будет заблокирована на некоторое время после нажатия, но если вам действительно нужно зафиксировать действие, вы можете сделать это в «Редакторе дня». '
         }
+      />
+
+      <HintModal
+        open={advance}
+        onClose={dismissAdvance}
+        title="Уровень пройден 🎉"
+        text={`Вы удержали «${level.title}» нужное число дней подряд. Можно перейти на следующий — выберите его на странице уровней.`}
+        actionLabel="Перейти к уровням"
+        onAction={goToLevels}
       />
 
       <Modal

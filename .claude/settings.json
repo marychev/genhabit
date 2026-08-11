@@ -47,7 +47,21 @@
       "Bash(wsl.exe -d Ubuntu -e bash -lc 'cd /home/GenHabit/front && npx tsc --noEmit 2>&1 | head -20 && echo \"---tests---\" && npx vitest run 2>&1 | tail -8; echo \"exit: ${PIPESTATUS[0]}\"')",
       "Bash(wsl.exe -d Ubuntu -e bash -lc 'cd /home/GenHabit/front && npx tsc --noEmit 2>&1 | head -20; echo \"exit: ${PIPESTATUS[0]}\"')",
       "Bash(wsl.exe -d Ubuntu -e bash -lc 'cd /home/GenHabit/front && npx tsc --noEmit 2>&1 | head -30 && echo \"---tests---\" && npx vitest run 2>&1 | tail -18; echo \"exit: ${PIPESTATUS[0]}\"')",
-      "Bash(wsl.exe -d Ubuntu -e bash -lc 'cd /home/GenHabit/front && npx tsc --noEmit 2>&1 | head -20 && echo \"---tests---\" && npx vitest run 2>&1 | tail -14; echo \"exit: ${PIPESTATUS[0]}\"')"
+      "Bash(wsl.exe -d Ubuntu -e bash -lc 'cd /home/GenHabit/front && npx tsc --noEmit 2>&1 | head -20 && echo \"---tests---\" && npx vitest run 2>&1 | tail -14; echo \"exit: ${PIPESTATUS[0]}\"')",
+      "Bash(npm run *)",
+      "Bash(npx -s tsc --noEmit)",
+      "PowerShell(wsl -d Ubuntu bash -lc \"cd /home/GenHabit/front && npm run -s build 2>&1 | tail -25\")",
+      "PowerShell(wsl -d Ubuntu bash -lc \"cd /home/GenHabit/front && npm run -s build 2>&1 | tail -8\")",
+      "WebSearch",
+      "WebFetch(domain:www.kp.ru)",
+      "WebFetch(domain:trashbox.ru)",
+      "WebFetch(domain:smokelessway.com)",
+      "WebFetch(domain:nictap.app)",
+      "WebFetch(domain:smoke-tracker.com)",
+      "WebFetch(domain:apps.apple.com)",
+      "PowerShell(wsl -d Ubuntu bash -lc \"cd /home/GenHabit/front && npm run -s build 2>&1 | tail -12\")",
+      "PowerShell(wsl -d Ubuntu bash -lc \"cd /home/GenHabit/front && npx vitest run 2>&1 | tail -18\")",
+      "PowerShell(wsl -d Ubuntu bash -lc \"cd /home/GenHabit/front && npm run -s build 2>&1 | tail -8 && echo '---tests---' && npx vitest run 2>&1 | tail -6\")"
     ],
     "additionalDirectories": [
       "\\\\wsl.localhost\\Ubuntu\\tmp"
