@@ -85,12 +85,14 @@ function buildDay(day: Date, now: Date, groups: Map<string, HabitEvent[]>): DayH
   }
 }
 
-// Разбор ключа "yyyy-mm-dd" в дату (начало суток). null — если ключ битый.
+// Разбор ключа "yyyy-mm-dd" в дату (начало суток). null — если ключ битый или
+// содержит несуществующую дату (проверяем round-trip: 2026-13-40 не «переползает»).
 function parseDayKeyDate(key: string): Date | null {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(key)
   if (!m) return null
   const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]))
-  return Number.isNaN(d.getTime()) ? null : d
+  if (Number.isNaN(d.getTime())) return null
+  return dateKey(d) === key ? d : null
 }
 
 // Один день по ключу (yyyy-mm-dd) с наложенными крестиками — для детальной
