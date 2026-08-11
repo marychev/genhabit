@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Screen, Topbar, LevelHeader, ClockButton, Menu, HintModal } from '../components'
 import { buildHistory } from '../data/history'
-import { CURRENT_LEVEL } from '../data/levels'
+import { getCurrentLevel } from '../data/progress'
 import { hhmm, pad2 } from '../data/time'
 import { isOnboarded, markOnboarded } from '../data/onboarding'
 import { useEvents } from '../hooks/useEvents'
@@ -25,11 +25,12 @@ export default function HistoryPage() {
     setHint(false)
   }
   const [menu, setMenu] = useState(false)
+  const level = getCurrentLevel()
 
   return (
     <Screen className="history">
       <Topbar lastAt={lastAt} onMenu={() => setMenu(true)} />
-      <LevelHeader level={CURRENT_LEVEL.level} note={CURRENT_LEVEL.note} />
+      <LevelHeader level={level.level} note={level.note} />
 
       <div className="list-head">
         <div className="date-col">Дата</div>

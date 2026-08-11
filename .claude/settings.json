@@ -29,7 +29,8 @@
       "PowerShell(wsl.exe -d Ubuntu -e bash /tmp/apkcheck.sh)",
       "Bash(git -C '//wsl.localhost/Ubuntu/home/GenHabit' diff HEAD -- front/src)",
       "Bash(cd \"\\\\\\\\\\\\\\\\wsl.localhost\\\\\\\\Ubuntu\\\\\\\\home\\\\\\\\GenHabit\\\\\\\\front\" 2>/dev/null; ls -R src/assets public 2>/dev/null | head -60)",
-      "Bash(cd \"\\\\\\\\\\\\\\\\wsl.localhost\\\\\\\\Ubuntu\\\\\\\\home\\\\\\\\GenHabit\\\\\\\\front\" 2>/dev/null; ls src 2>/dev/null; echo \"---assets---\"; ls src/assets 2>/dev/null)"
+      "Bash(cd \"\\\\\\\\\\\\\\\\wsl.localhost\\\\\\\\Ubuntu\\\\\\\\home\\\\\\\\GenHabit\\\\\\\\front\" 2>/dev/null; ls src 2>/dev/null; echo \"---assets---\"; ls src/assets 2>/dev/null)",
+      "Bash(wsl.exe -d Ubuntu -e bash -lc 'cd /home/GenHabit/front && npx tsc --noEmit 2>&1 | head -30; echo \"exit: ${PIPESTATUS[0]}\"')"
     ],
     "additionalDirectories": [
       "\\\\wsl.localhost\\Ubuntu\\tmp"

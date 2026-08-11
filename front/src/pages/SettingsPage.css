@@ -1,0 +1,71 @@
+/* Настройки: секции-панели со строками. Каркас (Screen/Topbar/.level) —
+   из общих стилей; здесь только строки настроек. */
+
+.set-section-title {
+  margin: 24px 0 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.set-panel {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.set-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+}
+.set-row + .set-row {
+  border-top: 1px solid var(--line);
+}
+
+.set-row__main {
+  flex: 1;
+  min-width: 0;
+}
+.set-row__title {
+  font-size: 15px;
+  font-weight: 600;
+}
+.set-row__sub {
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.set-row__value {
+  font-weight: 700;
+  color: var(--accent);
+}
+
+/* Строка-кнопка опасного действия (сброс прогресса). */
+.set-row--danger {
+  width: 100%;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+}
+.set-row--danger .set-row__title {
+  color: var(--danger);
+}
+.set-row--danger:hover {
+  background: var(--danger-weak);
+}
+
+.set-version {
+  margin-top: 24px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--ink-soft);
+}

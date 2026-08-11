@@ -58,6 +58,25 @@
   padding: 6px 12px;
 }
 
+/* Напоминалка «готов к переходу» — акцентная плашка-ссылка на /levels. */
+.main .advance-hint {
+  display: block;
+  margin: 16px auto 0;
+  max-width: max-content;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--accent-weak);
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.main .advance-hint:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
 /* --- Карточки-ссылки/рекомендации --- */
 .main .cards {
   margin-top: 28px;

@@ -19,3 +19,16 @@ export function formatElapsed(ms: number): string {
   parts.push(`${m} ${plural(m, ['минута', 'минуты', 'минут'])}`)
   return parts.join(' ')
 }
+
+// Компактная длительность для подписей: "1 час", "2 часа 30 мин", "45 мин".
+// Нулевые части опускаем; 0 → "нет".
+export function formatDuration(ms: number): string {
+  const totalMin = Math.max(0, Math.round(ms / 60000))
+  if (totalMin === 0) return 'нет'
+  const h = Math.floor(totalMin / 60)
+  const m = totalMin % 60
+  const parts: string[] = []
+  if (h > 0) parts.push(`${h} ${plural(h, ['час', 'часа', 'часов'])}`)
+  if (m > 0) parts.push(`${m} мин`)
+  return parts.join(' ')
+}

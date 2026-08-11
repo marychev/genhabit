@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { Link, useLocation } from 'react-router-dom'
-import { CURRENT_LEVEL } from '../data/levels'
+import { getCurrentLevel } from '../data/progress'
 import { useDismissable } from '../hooks/useDismissable'
 import './Menu.css'
 
@@ -64,8 +64,8 @@ const NAV: NavItem[] = [
   { title: 'Главная', sub: 'Таймер и текущее действие', to: '/app', icon: IC.clock },
   { title: 'История', sub: 'Дни и часы отметок', to: '/history', icon: IC.history },
   { title: 'Полезное', sub: 'Статьи и философия проекта', to: '/library', icon: IC.book },
-  { title: 'Уровни', sub: 'Как ужесточаются лимиты', icon: IC.levels },
-  { title: 'Настройки', sub: 'Промежуток, уведомления', icon: IC.settings },
+  { title: 'Уровни', sub: 'Как ужесточаются лимиты', to: '/levels', icon: IC.levels },
+  { title: 'Настройки', sub: 'Промежуток, уведомления', to: '/settings', icon: IC.settings },
 ]
 
 const MORE: NavItem[] = [{ title: 'О приложении', to: '/', icon: IC.info }]
@@ -77,6 +77,8 @@ export default function Menu({ open, onClose }: MenuProps) {
   useDismissable(open, onClose)
 
   if (!open) return null
+
+  const current = getCurrentLevel()
 
   const renderRow = (item: NavItem) => {
     const active = item.to === pathname
@@ -162,10 +164,10 @@ export default function Menu({ open, onClose }: MenuProps) {
 
         <div className="menu-body">
           <div className="menu-status">
-            <div className="menu-status__lvl">{CURRENT_LEVEL.level}</div>
+            <div className="menu-status__lvl">{current.level}</div>
             <div className="menu-status__info">
-              <div className="menu-status__t">Уровень {CURRENT_LEVEL.level}</div>
-              <div className="menu-status__s">{CURRENT_LEVEL.note}</div>
+              <div className="menu-status__t">Уровень {current.level}</div>
+              <div className="menu-status__s">{current.note}</div>
             </div>
           </div>
 

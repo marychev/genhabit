@@ -21,3 +21,13 @@ export function markOnboarded(step: OnboardingStep): void {
     // хранилище недоступно — переживём, подсказка просто покажется снова
   }
 }
+
+// Сбросить все флаги онбординга — подсказки покажутся заново (сброс прогресса).
+const ALL_STEPS: OnboardingStep[] = ['main', 'history']
+export function resetOnboarding(): void {
+  try {
+    ALL_STEPS.forEach((step) => localStorage.removeItem(keyFor(step)))
+  } catch {
+    // хранилище недоступно — переживём
+  }
+}
