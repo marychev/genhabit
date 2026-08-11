@@ -2,6 +2,7 @@
 export { default as Button } from './Button'
 export { default as ClockButton } from './ClockButton'
 export { default as DayEditor } from './DayEditor'
+export { default as ErrorBoundary } from './ErrorBoundary'
 export { default as HintModal } from './HintModal'
 export { default as LevelHeader } from './LevelHeader'
 export { default as Logo } from './Logo'

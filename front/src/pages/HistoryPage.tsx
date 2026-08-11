@@ -77,10 +77,13 @@ export default function HistoryPage() {
         ))}
       </div>
 
-      {/* Временная напоминалка: модалка-подсказка живёт тут. Уберём позже. */}
-      <button type="button" className="dev-hint-link" onClick={() => setHint(true)}>
-        показать подсказку-онбординг
-      </button>
+      {/* Ссылка-онбординг — только в dev и только пока онбординг не пройден
+          (как в проде: подсказка живёт до первого закрытия). */}
+      {import.meta.env.DEV && !isOnboarded('history') && (
+        <button type="button" className="dev-hint-link" onClick={() => setHint(true)}>
+          показать подсказку-онбординг
+        </button>
+      )}
 
       <Menu open={menu} onClose={() => setMenu(false)} />
 

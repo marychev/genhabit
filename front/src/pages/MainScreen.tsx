@@ -94,10 +94,13 @@ export default function MainScreen() {
         </div>
       </section> */}
 
-      {/* Ссылка-онбординг (заглушка) — открывает модалку-подсказку. */}
-      <button type="button" className="dev-hint-link" onClick={() => setHint(true)}>
-        показать подсказку-онбординг
-      </button>
+      {/* Ссылка-онбординг — только в dev и только пока онбординг не пройден
+          (как в проде: подсказка живёт до первого закрытия). */}
+      {import.meta.env.DEV && !isOnboarded('main') && (
+        <button type="button" className="dev-hint-link" onClick={() => setHint(true)}>
+          показать подсказку-онбординг
+        </button>
+      )}
 
       <Menu open={menu} onClose={() => setMenu(false)} />
 
