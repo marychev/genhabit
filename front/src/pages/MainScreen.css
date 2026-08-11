@@ -77,6 +77,21 @@
   color: #fff;
 }
 
+/* Предупреждение «сорванный день» — та же плашка, но в красных токенах. */
+.main .advance-warn {
+  display: block;
+  margin: 16px auto 0;
+  max-width: max-content;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--danger-weak);
+  border: 1px solid var(--danger);
+  color: var(--danger);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
 /* --- Карточки-ссылки/рекомендации --- */
 .main .cards {
   margin-top: 28px;

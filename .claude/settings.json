@@ -45,7 +45,9 @@
       "Bash(cat \"\\\\\\\\wsl.localhost\\\\Ubuntu\\\\home\\\\GenHabit\\\\front\\\\package.json\")",
       "Bash(wsl.exe -d Ubuntu -e bash -lc 'cd /home/GenHabit/front && npx tsc --noEmit 2>&1 | head -20 && echo \"---tests---\" && npx vitest run 2>&1 | tail -6; echo \"exit: ${PIPESTATUS[0]}\"')",
       "Bash(wsl.exe -d Ubuntu -e bash -lc 'cd /home/GenHabit/front && npx tsc --noEmit 2>&1 | head -20 && echo \"---tests---\" && npx vitest run 2>&1 | tail -8; echo \"exit: ${PIPESTATUS[0]}\"')",
-      "Bash(wsl.exe -d Ubuntu -e bash -lc 'cd /home/GenHabit/front && npx tsc --noEmit 2>&1 | head -20; echo \"exit: ${PIPESTATUS[0]}\"')"
+      "Bash(wsl.exe -d Ubuntu -e bash -lc 'cd /home/GenHabit/front && npx tsc --noEmit 2>&1 | head -20; echo \"exit: ${PIPESTATUS[0]}\"')",
+      "Bash(wsl.exe -d Ubuntu -e bash -lc 'cd /home/GenHabit/front && npx tsc --noEmit 2>&1 | head -30 && echo \"---tests---\" && npx vitest run 2>&1 | tail -18; echo \"exit: ${PIPESTATUS[0]}\"')",
+      "Bash(wsl.exe -d Ubuntu -e bash -lc 'cd /home/GenHabit/front && npx tsc --noEmit 2>&1 | head -20 && echo \"---tests---\" && npx vitest run 2>&1 | tail -14; echo \"exit: ${PIPESTATUS[0]}\"')"
     ],
     "additionalDirectories": [
       "\\\\wsl.localhost\\Ubuntu\\tmp"

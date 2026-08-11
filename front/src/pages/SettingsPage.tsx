@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Screen, Topbar, Menu } from '../components'
-import { hhmm, dateKey } from '../data/time'
+import { dateKey } from '../data/time'
 import { eventsRepo } from '../data/events'
 import { resetOnboarding } from '../data/onboarding'
 import { getCurrentLevel, getLevelIndex, setLevelIndex, resetLevel } from '../data/progress'
@@ -16,7 +16,7 @@ import './SettingsPage.css'
 export default function SettingsPage() {
   const navigate = useNavigate()
   const { lastEvent } = useEvents()
-  const lastAt = lastEvent ? hhmm(new Date(lastEvent.createdAt)) : '—'
+  const lastDate = lastEvent ? new Date(lastEvent.createdAt) : null
   const [menu, setMenu] = useState(false)
   const level = getCurrentLevel()
 
@@ -57,7 +57,7 @@ export default function SettingsPage() {
 
   return (
     <Screen className="settings">
-      <Topbar lastAt={lastAt} onBack={() => navigate('/app')} onMenu={() => setMenu(true)} />
+      <Topbar lastDate={lastDate} onBack={() => navigate('/app')} onMenu={() => setMenu(true)} />
 
       <section className="level">
         <h1>Настройки</h1>

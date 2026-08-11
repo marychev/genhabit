@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Screen, Topbar, Menu } from '../components'
 import { ARTICLES } from '../data/articles'
-import { hhmm } from '../data/time'
 import { useEvents } from '../hooks/useEvents'
 import './LibraryPage.css'
 
@@ -11,12 +10,12 @@ import './LibraryPage.css'
 export default function LibraryPage() {
   const navigate = useNavigate()
   const { lastEvent } = useEvents()
-  const lastAt = lastEvent ? hhmm(new Date(lastEvent.createdAt)) : '—'
+  const lastDate = lastEvent ? new Date(lastEvent.createdAt) : null
   const [menu, setMenu] = useState(false)
 
   return (
     <Screen className="library">
-      <Topbar lastAt={lastAt} onBack={() => navigate('/app')} onMenu={() => setMenu(true)} />
+      <Topbar lastDate={lastDate} onBack={() => navigate('/app')} onMenu={() => setMenu(true)} />
 
       <section className="level">
         <h1>Полезное</h1>

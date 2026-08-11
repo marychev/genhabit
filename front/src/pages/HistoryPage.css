@@ -54,6 +54,11 @@
 .history .day:hover { background: var(--accent-weak); }
 .history .day + .day { border-top: 1px solid var(--line); }
 
+/* Провальный день (нарушен промежуток или лимит) — еле-красная подсветка. */
+.history .day--violated { background: var(--danger-weak); }
+.history .day--violated:hover { background: var(--danger-weak); filter: brightness(0.97); }
+.history .day--violated .date { color: var(--danger); }
+
 .history .date {
   width: 44px; flex: none;
   font-size: 14px; font-variant-numeric: tabular-nums;

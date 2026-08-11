@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { Screen, Topbar, LevelHeader, ClockButton, Menu, HintModal } from '../components'
 import { buildHistory } from '../data/history'
 import { getCurrentLevel } from '../data/progress'
-import { hhmm, pad2 } from '../data/time'
+import { pad2 } from '../data/time'
 import { isOnboarded, markOnboarded } from '../data/onboarding'
 import { useEvents } from '../hooks/useEvents'
 import './HistoryPage.css'
@@ -13,8 +13,10 @@ const HOUR_LEGEND = [0, 6, 12, 18, 23]
 export default function HistoryPage() {
   // Недели от первой активности; прошедшие часы зелёные, часы с крестиком — отмечены.
   const { lastEvent, events } = useEvents()
-  const weeks = useMemo(() => buildHistory(events), [events])
-  const lastAt = lastEvent ? hhmm(new Date(lastEvent.createdAt)) : '—'
+  const level = getCurrentLevel()
+  // Провальные дни красим по правилу текущего уровня (промежуток + лимит).
+  const weeks = useMemo(() => buildHistory(events, new Date(), level), [events, level])
+  const lastDate = lastEvent ? new Date(lastEvent.createdAt) : null
   const navigate = useNavigate()
 
   // Подсказка-онбординг выпадает при первом заходе на историю.
@@ -25,11 +27,10 @@ export default function HistoryPage() {
     setHint(false)
   }
   const [menu, setMenu] = useState(false)
-  const level = getCurrentLevel()
 
   return (
     <Screen className="history">
-      <Topbar lastAt={lastAt} onMenu={() => setMenu(true)} />
+      <Topbar lastDate={lastDate} onMenu={() => setMenu(true)} />
       <LevelHeader level={level.level} note={level.note} />
 
       <div className="list-head">
@@ -52,7 +53,7 @@ export default function HistoryPage() {
             {week.days.map((day) => (
               <button
                 type="button"
-                className="day"
+                className={`day${day.violated ? ' day--violated' : ''}`}
                 key={day.key}
                 onClick={() => navigate(`/history/${day.key}`)}
               >

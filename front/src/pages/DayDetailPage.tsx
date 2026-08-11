@@ -17,14 +17,14 @@ export default function DayDetailPage() {
   const { lastEvent, events, addHour, remove, update } = useEvents()
 
   const day = useMemo(() => buildDayByKey(dayKey, events), [dayKey, events])
-  const lastAt = lastEvent ? hhmm(new Date(lastEvent.createdAt)) : '—'
+  const lastDate = lastEvent ? new Date(lastEvent.createdAt) : null
 
   const [edit, setEdit] = useState(false)
   const [menu, setMenu] = useState(false)
 
   return (
     <Screen className="day-detail">
-      <Topbar lastAt={lastAt} onBack={() => navigate('/history')} onMenu={() => setMenu(true)} />
+      <Topbar lastDate={lastDate} onBack={() => navigate('/history')} onMenu={() => setMenu(true)} />
 
       {!day ? (
         <p className="day-detail__empty">День не найден.</p>

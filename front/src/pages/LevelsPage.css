@@ -103,6 +103,10 @@
   font-size: 12px;
   color: var(--ink-soft);
 }
+/* Потрачен единственный шанс на исправление — предупреждаем красным. */
+.lvl-card__hint--warn {
+  color: var(--danger);
+}
 
 .lvl-foot {
   margin-top: 24px;

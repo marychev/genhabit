@@ -4,7 +4,7 @@ import { Screen, Topbar, LevelHeader, ClockButton, Menu, Modal, Material, Button
 import { useEvents } from '../hooks/useEvents'
 import { useNow } from '../hooks/useNow'
 import { useCooldown } from '../hooks/useCooldown'
-import { getCurrentLevel, canAdvance } from '../data/progress'
+import { getCurrentLevel, levelStatus } from '../data/progress'
 import { isOnboarded, markOnboarded } from '../data/onboarding'
 import { hhmm } from '../data/time'
 import { formatElapsed } from '../data/duration'
@@ -23,7 +23,8 @@ export default function MainScreen() {
   const level = getCurrentLevel()
   const lastDate = lastEvent ? new Date(lastEvent.createdAt) : null
   const { locked, elapsedMs, durationMs } = useCooldown(lastDate ? lastDate.getTime() : null, level.cooldownMs)
-  const readyToAdvance = canAdvance(events, level)
+  const status = levelStatus(events, level)
+  const readyToAdvance = status.passed
 
   // Отметка действия: фиксируем крестик, показываем «Прошло 0 минут» и через
   // паузу уходим в историю — там час события помечается красным крестиком.
@@ -48,13 +49,20 @@ export default function MainScreen() {
 
   return (
     <Screen className="main">
-      <Topbar lastAt={lastAt} onMenu={() => setMenu(true)} />
+      <Topbar lastDate={lastDate} onMenu={() => setMenu(true)} />
       <LevelHeader level={level.level} note={level.note} />
 
       {/* Напоминалка: условия уровня выполнены — можно перейти дальше. */}
       {readyToAdvance && (
         <Link className="advance-hint" to="/levels">
           Вы готовы перейти на следующий уровень →
+        </Link>
+      )}
+
+      {/* Предупреждение: один день уже сорван, остался единственный шанс. */}
+      {!readyToAdvance && status.chanceSpent && (
+        <Link className="advance-warn" to="/levels">
+          Сорванный день — остался 1 шанс, держитесь дальше
         </Link>
       )}
 

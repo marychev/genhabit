@@ -2,8 +2,8 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Screen, Topbar, Menu, HintModal } from '../components'
 import { LEVELS, LEVEL_COUNT } from '../data/levels'
-import { getLevelIndex, setLevelIndex, canAdvance, DAYS_TO_ADVANCE } from '../data/progress'
-import { hhmm } from '../data/time'
+import { getLevelIndex, setLevelIndex, levelStatus } from '../data/progress'
+import { days } from '../data/plural'
 import { useEvents } from '../hooks/useEvents'
 import './LevelsPage.css'
 
@@ -14,13 +14,14 @@ import './LevelsPage.css'
 export default function LevelsPage() {
   const navigate = useNavigate()
   const { lastEvent, events } = useEvents()
-  const lastAt = lastEvent ? hhmm(new Date(lastEvent.createdAt)) : '—'
+  const lastDate = lastEvent ? new Date(lastEvent.createdAt) : null
   const [menu, setMenu] = useState(false)
 
   const [index, setIndex] = useState(getLevelIndex)
   const current = LEVELS[index]
   const isLast = index >= LEVEL_COUNT - 1
-  const ready = canAdvance(events, current)
+  const status = levelStatus(events, current)
+  const ready = status.passed
 
   // Приглашение показываем, пока пользователь его не закрыл на этом уровне.
   const [dismissed, setDismissed] = useState(false)
@@ -36,11 +37,11 @@ export default function LevelsPage() {
 
   return (
     <Screen className="levels">
-      <Topbar lastAt={lastAt} onBack={() => navigate('/app')} onMenu={() => setMenu(true)} />
+      <Topbar lastDate={lastDate} onBack={() => navigate('/app')} onMenu={() => setMenu(true)} />
 
       <section className="level">
         <h1>Уровни</h1>
-        <p>На старте промежуток 1 час. Каждый следующий уровень увеличивает его на час, а минимальная пауза после отметки — половина промежутка. Чтобы перейти дальше, удержите промежуток 7 дней. Постепенно — до полного отказа.</p>
+        <p>На старте промежуток 1 час. Каждый следующий уровень увеличивает его на час, а минимальная пауза после отметки — половина промежутка. Чтобы перейти дальше, удержите промежуток нужное число дней (у каждого уровня своё). Постепенно — до полного отказа.</p>
       </section>
 
       <section className="lvl-list">
@@ -65,7 +66,10 @@ export default function LevelsPage() {
                   </button>
                 )}
                 {st === 'current' && !isLast && !ready && (
-                  <div className="lvl-card__hint">Держите промежуток {DAYS_TO_ADVANCE} дней, чтобы открыть переход</div>
+                  <div className={`lvl-card__hint${status.chanceSpent ? ' lvl-card__hint--warn' : ''}`}>
+                    Чистых дней подряд: {status.cleanStreak}/{current.holdDays}
+                    {status.chanceSpent && ' · сорванный день, остался 1 шанс'}
+                  </div>
                 )}
               </div>
               <div className="lvl-card__state">
@@ -78,7 +82,7 @@ export default function LevelsPage() {
         })}
       </section>
 
-      <p className="lvl-foot">Точные пороги и правила перехода уточним позже.</p>
+      <p className="lvl-foot">Уровень пройден за нужное число чистых дней подряд (у каждого своё). Чистый день — когда не превышен дневной лимит отметок. Один сорванный день можно исправить — второй обнулит серию.</p>
 
       <Menu open={menu} onClose={() => setMenu(false)} />
 
@@ -86,7 +90,7 @@ export default function LevelsPage() {
         open={inviteOpen}
         onClose={() => setDismissed(true)}
         title="Готово к переходу!"
-        text={`Вы держите промежуток уровня уже ${DAYS_TO_ADVANCE} дней. Готовы поднять планку и перейти на «${LEVELS[Math.min(index + 1, LEVEL_COUNT - 1)].title}»?`}
+        text={`Вы держите промежуток уровня уже ${days(current.holdDays)}. Готовы поднять планку и перейти на «${LEVELS[Math.min(index + 1, LEVEL_COUNT - 1)].title}»?`}
         actionLabel="Перейти"
         onAction={advance}
       />

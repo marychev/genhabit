@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { Screen, Topbar, Menu, Material } from '../components'
 import { articleBySlug } from '../data/articles'
-import { hhmm } from '../data/time'
 import { useEvents } from '../hooks/useEvents'
 
 // Одна статья раздела «Полезное» (/library/:slug). Текст рендерит общий
@@ -11,14 +10,14 @@ export default function ArticlePage() {
   const { slug = '' } = useParams()
   const navigate = useNavigate()
   const { lastEvent } = useEvents()
-  const lastAt = lastEvent ? hhmm(new Date(lastEvent.createdAt)) : '—'
+  const lastDate = lastEvent ? new Date(lastEvent.createdAt) : null
   const [menu, setMenu] = useState(false)
 
   const article = articleBySlug(slug)
 
   return (
     <Screen className="article-page">
-      <Topbar lastAt={lastAt} onBack={() => navigate('/library')} onMenu={() => setMenu(true)} />
+      <Topbar lastDate={lastDate} onBack={() => navigate('/library')} onMenu={() => setMenu(true)} />
 
       {article ? (
         <Material

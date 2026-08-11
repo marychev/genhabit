@@ -7,12 +7,24 @@
   min-height: 44px;
 }
 .last-time {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   font-size: 14px;
   color: var(--ink-soft);
 }
 .last-time b {
   color: var(--ink);
   font-weight: 600;
+}
+/* «Следующий в» — акцентная подпись с вертикальным разделителем слева. */
+.last-time .next-time {
+  padding-left: 10px;
+  border-left: 2px solid var(--accent);
+  color: var(--accent);
+}
+.last-time .next-time b {
+  color: var(--accent);
 }
 
 /* кнопка-меню: базовый вид из общего .icon-btn (global.css), тут размер и «бургер» */

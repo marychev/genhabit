@@ -3,6 +3,8 @@
 // «Крестики» накладываются из EventsRepository поверх пустого состояния.
 
 import type { HabitEvent } from './events'
+import type { Level } from './levels'
+import { violatedDays } from './progress'
 import { dateKey, pad2 } from './time'
 
 export type HourState = 'marked' | 'past' | 'future'
@@ -12,6 +14,7 @@ export interface DayHistory {
   date: Date // начало суток — источник даты для заголовка/новых отметок
   label: string // dd.mm
   isToday: boolean
+  violated: boolean // день провален по правилу уровня (только завершённые дни)
   hours: HourState[] // ровно 24
   counts: number[] // ровно 24 — сколько отметок в каждом часу (0, если нет)
   eventsByHour: HabitEvent[][] // ровно 24 — отметки каждого часа, по времени
@@ -56,8 +59,14 @@ function groupByHour(events: HabitEvent[]): Map<string, HabitEvent[]> {
   return groups
 }
 
-function buildDay(day: Date, now: Date, groups: Map<string, HabitEvent[]>): DayHistory {
+function buildDay(
+  day: Date,
+  now: Date,
+  groups: Map<string, HabitEvent[]>,
+  violated: Set<string>,
+): DayHistory {
   const key = dateKey(day)
+  const isToday = sameDay(day, now)
   const hours: HourState[] = []
   const counts: number[] = []
   const eventsByHour: HabitEvent[][] = []
@@ -78,7 +87,9 @@ function buildDay(day: Date, now: Date, groups: Map<string, HabitEvent[]>): DayH
     key,
     date: new Date(day),
     label: `${pad2(day.getDate())}.${pad2(day.getMonth() + 1)}`,
-    isToday: sameDay(day, now),
+    isToday,
+    // Сегодня ещё не закрыт — красным помечаем только завершённые провальные дни.
+    violated: !isToday && violated.has(key),
     hours,
     counts,
     eventsByHour,
@@ -101,10 +112,12 @@ export function buildDayByKey(
   key: string,
   events: HabitEvent[] = [],
   now: Date = new Date(),
+  level?: Level,
 ): DayHistory | null {
   const day = parseDayKeyDate(key)
   if (!day) return null
-  return buildDay(day, now, groupByHour(events))
+  const violated = level ? violatedDays(events, level) : new Set<string>()
+  return buildDay(day, now, groupByHour(events), violated)
 }
 
 export interface HistoryWeek {
@@ -129,9 +142,14 @@ function firstEventDate(events: HabitEvent[]): Date | null {
 // История прогресса: начало отсчёта — день ПЕРВОЙ активности (или сегодня, если
 // активностей ещё нет), поэтому смена суток не «теряет» прошлые дни. Вперёд
 // показываем FORWARD_WEEKS недель от текущей — пустой календарь-план.
-export function buildHistory(events: HabitEvent[] = [], now: Date = new Date()): HistoryWeek[] {
+export function buildHistory(
+  events: HabitEvent[] = [],
+  now: Date = new Date(),
+  level?: Level,
+): HistoryWeek[] {
   const origin = startOfDay(firstEventDate(events) ?? now)
   const groups = groupByHour(events)
+  const violated = level ? violatedDays(events, level) : new Set<string>()
 
   // Прошедшие недели (от первой активности до текущей) + недели вперёд.
   const daysSpan = Math.floor((startOfDay(now).getTime() - origin.getTime()) / DAY_MS)
@@ -144,7 +162,7 @@ export function buildHistory(events: HabitEvent[] = [], now: Date = new Date()):
     for (let d = 0; d < 7; d++) {
       const day = new Date(origin)
       day.setDate(origin.getDate() + w * 7 + d)
-      days.push(buildDay(day, now, groups))
+      days.push(buildDay(day, now, groups, violated))
     }
     result.push({
       index: w + 1,

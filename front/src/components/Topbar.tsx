@@ -1,15 +1,21 @@
 import { exitApp } from '../platform/app'
+import { getCurrentLevel } from '../data/progress'
+import { hhmm } from '../data/time'
 import './Topbar.css'
 
 interface TopbarProps {
-  lastAt: string // «Прошлый раз в …» (— если ещё не было)
+  lastDate: Date | null // момент прошлой отметки (null — ещё не было)
   onMenu?: () => void
   onBack?: () => void // если задан — левая кнопка «назад» вместо «закрыть»
 }
 
-// Верхняя панель приложения: «Прошлый раз в» + закрыть приложение (или «назад»)
-// + меню. Общая для главного экрана, истории и детальной страницы дня.
-export default function Topbar({ lastAt, onMenu, onBack }: TopbarProps) {
+// Верхняя панель приложения: «Прошлый раз в» + «Следующий в» + закрыть
+// приложение (или «назад») + меню. Общая для всех экранов, поэтому оба времени
+// считаются здесь один раз (а не дублируются на каждой странице).
+// «Следующий в» = прошлый раз + Промежуток текущего уровня (level.intervalMs).
+export default function Topbar({ lastDate, onMenu, onBack }: TopbarProps) {
+  const lastAt = lastDate ? hhmm(lastDate) : '—'
+  const nextAt = lastDate ? hhmm(new Date(lastDate.getTime() + getCurrentLevel().intervalMs)) : '—'
   // Левая кнопка: «назад» (если задан onBack) или «закрыть приложение».
   const back = !!onBack
   return (
@@ -34,7 +40,12 @@ export default function Topbar({ lastAt, onMenu, onBack }: TopbarProps) {
         </svg>
       </button>
       <div className="last-time">
-        Прошлый раз в: <b>{lastAt}</b>
+        <span>
+          Прошлый раз в: <b>{lastAt}</b>
+        </span>
+        <span className="next-time">
+          Следующий в: <b>{nextAt}</b>
+        </span>
       </div>
       <button className="icon-btn menu-btn" type="button" aria-label="Меню" onClick={onMenu}>
         <span />
