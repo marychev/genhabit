@@ -30,7 +30,22 @@
       "Bash(git -C '//wsl.localhost/Ubuntu/home/GenHabit' diff HEAD -- front/src)",
       "Bash(cd \"\\\\\\\\\\\\\\\\wsl.localhost\\\\\\\\Ubuntu\\\\\\\\home\\\\\\\\GenHabit\\\\\\\\front\" 2>/dev/null; ls -R src/assets public 2>/dev/null | head -60)",
       "Bash(cd \"\\\\\\\\\\\\\\\\wsl.localhost\\\\\\\\Ubuntu\\\\\\\\home\\\\\\\\GenHabit\\\\\\\\front\" 2>/dev/null; ls src 2>/dev/null; echo \"---assets---\"; ls src/assets 2>/dev/null)",
-      "Bash(wsl.exe -d Ubuntu -e bash -lc 'cd /home/GenHabit/front && npx tsc --noEmit 2>&1 | head -30; echo \"exit: ${PIPESTATUS[0]}\"')"
+      "Bash(wsl.exe -d Ubuntu -e bash -lc 'cd /home/GenHabit/front && npx tsc --noEmit 2>&1 | head -30; echo \"exit: ${PIPESTATUS[0]}\"')",
+      "Bash(cd \"\\\\\\\\\\\\\\\\wsl.localhost\\\\\\\\Ubuntu\\\\\\\\home\\\\\\\\GenHabit\" 2>/dev/null; echo \"===== front/package.json =====\"; cat front/package.json 2>/dev/null; echo; echo \"===== capacitor.config =====\"; cat front/capacitor.config.* 2>/dev/null; echo; echo \"===== tree src \\(dirs\\) =====\"; find front/src -maxdepth 2 -type d 2>/dev/null)",
+      "Bash(cd \"\\\\\\\\\\\\\\\\wsl.localhost\\\\\\\\Ubuntu\\\\\\\\home\\\\\\\\GenHabit\" 2>/dev/null; echo \"===== pages =====\"; ls front/src/pages; echo \"===== components =====\"; ls front/src/components; echo \"===== hooks =====\"; ls front/src/hooks; echo \"===== platform =====\"; ls front/src/platform; echo \"===== data =====\"; ls front/src/data; echo \"===== tests? =====\"; find front -path front/node_modules -prune -o \\\\\\( -name \"*.test.*\" -o -name \"*.spec.*\" \\\\\\) -print 2>/dev/null; echo \"===== README/root =====\"; ls front; echo \"===== service worker / pwa =====\"; ls front/public; grep -rl \"serviceWorker\\\\|registerSW\\\\|workbox\" front/src 2>/dev/null)",
+      "Bash(grep -iE \"workspace|task|todo|\\\\.md$\")",
+      "Bash(wsl.exe -d Ubuntu -e bash -lc 'cd /home/GenHabit/front && npm install -D vitest@^2 2>&1 | tail -8; echo \"exit: ${PIPESTATUS[0]}\"')",
+      "Bash(wsl.exe -d Ubuntu -e bash -lc 'cd /home/GenHabit/front && node -e \"console.log\\(require\\(\\\\\"./package.json\\\\\"\\).devDependencies.vitest\\)\"')",
+      "Bash(wsl.exe -d Ubuntu -e bash -lc 'cd /home/GenHabit/front && npx vitest run 2>&1 | tail -12; echo \"exit: ${PIPESTATUS[0]}\"')",
+      "Bash(wsl.exe -d Ubuntu -e bash -lc 'cd /home/GenHabit/front && npx tsc --noEmit 2>&1 | head -20; echo \"tsc exit: ${PIPESTATUS[0]}\"')",
+      "Bash(wsl.exe -d Ubuntu -e bash -lc 'cd /home/GenHabit/front && npx vitest run 2>&1 | tail -12 && echo \"---tsc---\" && npx tsc --noEmit 2>&1 | head -20; echo \"tsc exit: ${PIPESTATUS[0]}\"')",
+      "Bash(wsl.exe -d Ubuntu -e bash -lc 'cd /home/GenHabit/front && npx vitest run 2>&1 | tail -10; echo \"exit: ${PIPESTATUS[0]}\"')",
+      "Bash(wsl.exe -d Ubuntu -e bash -lc 'cd /home/GenHabit/front && npx vite build 2>&1 | tail -12; echo \"exit: ${PIPESTATUS[0]}\"')",
+      "Read(///wsl.localhost/Ubuntu/home/GenHabit/front/src/**)",
+      "Bash(cat \"\\\\\\\\wsl.localhost\\\\Ubuntu\\\\home\\\\GenHabit\\\\front\\\\package.json\")",
+      "Bash(wsl.exe -d Ubuntu -e bash -lc 'cd /home/GenHabit/front && npx tsc --noEmit 2>&1 | head -20 && echo \"---tests---\" && npx vitest run 2>&1 | tail -6; echo \"exit: ${PIPESTATUS[0]}\"')",
+      "Bash(wsl.exe -d Ubuntu -e bash -lc 'cd /home/GenHabit/front && npx tsc --noEmit 2>&1 | head -20 && echo \"---tests---\" && npx vitest run 2>&1 | tail -8; echo \"exit: ${PIPESTATUS[0]}\"')",
+      "Bash(wsl.exe -d Ubuntu -e bash -lc 'cd /home/GenHabit/front && npx tsc --noEmit 2>&1 | head -20; echo \"exit: ${PIPESTATUS[0]}\"')"
     ],
     "additionalDirectories": [
       "\\\\wsl.localhost\\Ubuntu\\tmp"
