@@ -145,7 +145,8 @@ export function violatedDays(
 }
 
 export interface LevelStatus {
-  passed: boolean // правило выполнено — «Перейти» открыт
+  completed: boolean // условие уровня выполнено (для финала = «Свобода» достигнута)
+  passed: boolean // можно перейти на следующий = completed И не финал
   cleanStreak: number // сколько чистых дней подряд держится сейчас (для «X/7»)
   chanceSpent: boolean // единственный шанс на исправление уже потрачен
   isLast: boolean // финальный уровень — перехода дальше нет
@@ -186,21 +187,12 @@ export function evaluateLevel(
   perDay?: Map<string, number>,
 ): LevelStatus {
   const isLast = level.level >= LEVEL_COUNT - 1
-  if (isLast) return { passed: false, cleanStreak: 0, chanceSpent: false, isLast }
-
   const bad = violatedDays(events, level, perDay)
   const { streak, chanceSpent } = cleanDayStreak(bad, from, now)
-  return { passed: streak >= level.holdDays, cleanStreak: streak, chanceSpent, isLast }
-}
-
-// Пройден ли финальный уровень «Свобода» = holdDays чистых дней (0 сигарет) подряд.
-// Отдельно от evaluateLevel: тот для финала всегда passed=false (перехода дальше нет),
-// а здесь проверяем именно ЗАВЕРШЕНИЕ программы — для поздравительного окна.
-export function isFreedomAchieved(events: HabitEvent[], now: Date = new Date()): boolean {
-  const level = LEVELS[LEVEL_COUNT - 1]
-  const bad = violatedDays(events, level) // maxPerDay=0 → любой день с отметкой провален
-  const { streak } = cleanDayStreak(bad, levelWindowStart(events, now.getTime()), now.getTime())
-  return streak >= level.holdDays
+  const completed = streak >= level.holdDays
+  // passed = условие выполнено И есть куда переходить (на финале перехода нет —
+  // его выполнение = «Свобода», это ловят через completed + isLast, а не passed).
+  return { completed, passed: completed && !isLast, cleanStreak: streak, chanceSpent, isLast }
 }
 
 // Точка отсчёта окна прохождения: дата начала текущего уровня из хранилища, а для

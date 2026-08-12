@@ -41,7 +41,7 @@ export default function Topbar({ lastDate, onMenu, onBack }: TopbarProps) {
       </button>
       <div className="last-time">
         <span>
-          Прошлый раз в: <b>{lastAt}</b>
+          Прошлый в: <b>{lastAt}</b>
         </span>
         <span className="next-time">
           Следующий в: <b>{nextAt}</b>

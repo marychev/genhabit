@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Screen, Topbar, LevelHeader, ClockButton, Menu, Modal, Material, Button, HintModal } from '../components'
 import { useEvents } from '../hooks/useEvents'
@@ -9,7 +9,6 @@ import {
   levelStatus,
   isAdvanceOffered,
   markAdvanceOffered,
-  isFreedomAchieved,
   isFreedomCelebrated,
   markFreedomCelebrated,
 } from '../data/progress'
@@ -48,17 +47,11 @@ export default function MainScreen() {
 
   // Финал программы: на уровне «Свобода» выдержали нужные дни без сигарет.
   // Поздравление всплывает само (его достигают воздержанием, а не нажатием кнопки).
-  const freedomAchieved = useMemo(
-    () => status.isLast && isFreedomAchieved(events, now),
-    [status.isLast, events, dateKey(now)], // eslint-disable-line react-hooks/exhaustive-deps
-  )
-  const [freedom, setFreedom] = useState(false)
-  useEffect(() => {
-    if (freedomAchieved && !isFreedomCelebrated()) setFreedom(true)
-  }, [freedomAchieved])
+  const freedomAchieved = status.isLast && status.completed
+  const [celebrated, setCelebrated] = useState(isFreedomCelebrated)
   const celebrateFreedom = () => {
     markFreedomCelebrated()
-    setFreedom(false)
+    setCelebrated(true)
   }
 
   // Отметка действия: фиксируем крестик, показываем «Прошло 0 минут» и через
@@ -168,7 +161,7 @@ export default function MainScreen() {
       />
 
       <HintModal
-        open={freedom}
+        open={freedomAchieved && !celebrated}
         onClose={celebrateFreedom}
         title="Готово! Вы свободны 🎉"
         text="Вы выдержали нужное число дней без единой сигареты. Привычка побеждена — и это полностью ваша заслуга. Поздравляем со свободой!"
