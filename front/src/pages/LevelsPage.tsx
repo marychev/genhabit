@@ -55,46 +55,48 @@ export default function LevelsPage() {
           const st = state(lvl.level)
           return (
             <div className={`lvl-card lvl-card--${st}`} key={lvl.level}>
-              <div className="lvl-card__badge">{lvl.level}</div>
-              <div className="lvl-card__body">
-                <div className="lvl-card__title">{lvl.title}</div>
-                <div className="lvl-card__note">{lvl.note}</div>
+              <div className="lvl-card__row">
+                <div className="lvl-card__badge">{lvl.level}</div>
+                <div className="lvl-card__body">
+                  <div className="lvl-card__title">{lvl.title}</div>
+                  <div className="lvl-card__note">{lvl.note}</div>
 
-                {st === 'current' && !isLast && (
-                  <button
-                    type="button"
-                    className="lvl-card__go"
-                    onClick={() => jumpTo(index + 1)}
-                    disabled={!ready}
-                    title={ready ? 'Перейти на следующий уровень' : 'Откроется, когда выполните условия уровня'}
-                  >
-                    {ready ? 'Перейти →' : 'Перейти'}
-                  </button>
-                )}
-                {st === 'current' && !isLast && !ready && (
-                  <div className={`lvl-card__hint${status.chanceSpent ? ' lvl-card__hint--warn' : ''}`}>
-                    Чистых дней подряд: {status.cleanStreak}/{current.holdDays}
-                    {status.chanceSpent && ' · сорванный день, остался 1 шанс'}
-                  </div>
-                )}
+                  {st === 'current' && !isLast && !ready && (
+                    <div className={`lvl-card__hint${status.chanceSpent ? ' lvl-card__hint--warn' : ''}`}>
+                      Чистых дней подряд: {status.cleanStreak}/{current.holdDays}
+                      {status.chanceSpent && ' · сорванный день, остался 1 шанс'}
+                    </div>
+                  )}
+                </div>
+                <div className="lvl-card__state">
+                  {st === 'done' && '✓ пройден'}
+                  {st === 'current' && 'сейчас'}
+                  {st === 'reachable' && '↑ доступен'}
+                  {st === 'locked' && '🔒'}
+                </div>
+              </div>
 
-                {st === 'reachable' && (
-                  <button
-                    type="button"
-                    className="lvl-card__go lvl-card__go--jump"
-                    onClick={() => jumpTo(lvl.level)}
-                    title="Правило этого уровня уже выполнено — перескочить сюда"
-                  >
-                    Перескочить сюда →
-                  </button>
-                )}
-              </div>
-              <div className="lvl-card__state">
-                {st === 'done' && '✓ пройден'}
-                {st === 'current' && 'сейчас'}
-                {st === 'reachable' && '↑ доступен'}
-                {st === 'locked' && '🔒'}
-              </div>
+              {st === 'current' && !isLast && ready && (
+                <button
+                  type="button"
+                  className="lvl-card__go"
+                  onClick={() => jumpTo(index + 1)}
+                  title="Перейти на следующий уровень"
+                >
+                  Перейти →
+                </button>
+              )}
+
+              {st === 'reachable' && (
+                <button
+                  type="button"
+                  className="lvl-card__go lvl-card__go--jump"
+                  onClick={() => jumpTo(lvl.level)}
+                  title="Правило этого уровня уже выполнено — перескочить сюда"
+                >
+                  Перескочить сюда →
+                </button>
+              )}
             </div>
           )
         })}
@@ -111,7 +113,7 @@ export default function LevelsPage() {
         text={
           canJump
             ? `Вы держались заметно ниже лимита — правило «${jumpTarget.title}» уже выполнено. Можно перескочить сразу туда: пропущенные уровни отметятся пройденными.`
-            : `Вы держите промежуток уровня уже ${days(current.holdDays)}. Готовы поднять планку и перейти на «${LEVELS[index + 1].title}»?`
+            : `Вы держите промежуток уровня уже ${days(current.holdDays)}. Готовы поднять планку и перейти на «${LEVELS[Math.min(index + 1, LEVEL_COUNT - 1)].title}»?`
         }
         actionLabel={canJump ? `Перескочить на «${jumpTarget.title}»` : 'Перейти'}
         onAction={() => jumpTo(canJump ? target : index + 1)}

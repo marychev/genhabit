@@ -69,6 +69,16 @@ clean:
 apk:
 	bash mobile/build-apk.sh
 
+## keystore: создать постоянный release-ключ подписи (один раз; keytool в Docker)
+.PHONY: keystore
+keystore:
+	bash mobile/gen-keystore.sh
+
+## apk-release: собрать ПОДПИСАННЫЙ release-APK -> mobile/GenHabit-release.apk (нужен make keystore)
+.PHONY: apk-release
+apk-release:
+	bash mobile/build-apk-release.sh
+
 ## help: список команд
 .PHONY: help
 help:

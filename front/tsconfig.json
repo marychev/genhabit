@@ -17,5 +17,8 @@
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["src"]
+  "include": ["src"],
+  // Тесты не входят в продакшн-сборку: `tsc -b` их не проверяет, а vite их и так
+  // не бандлит (никто не импортирует). Прогоняет тесты vitest (свой esbuild).
+  "exclude": ["src/**/*.test.ts"]
 }

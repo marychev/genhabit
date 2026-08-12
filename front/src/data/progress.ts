@@ -9,6 +9,7 @@ import { dateKey } from './time'
 const KEY = 'genhabit.level'
 const KEY_START = 'genhabit.level.startedAt' // ISO-дата начала текущего уровня
 const KEY_OFFERED = 'genhabit.level.advanceOffered' // индекс уровня, для которого уже показали окно перехода
+const KEY_FREEDOM = 'genhabit.freedom.celebrated' // поздравление с прохождением финала уже показано
 
 function clampIndex(n: number): number {
   if (!Number.isFinite(n)) return 0
@@ -57,6 +58,7 @@ export function resetLevel(): void {
     localStorage.removeItem(KEY)
     localStorage.removeItem(KEY_START)
     localStorage.removeItem(KEY_OFFERED)
+    localStorage.removeItem(KEY_FREEDOM)
   } catch {
     // переживём
   }
@@ -77,6 +79,24 @@ export function isAdvanceOffered(levelIndex: number): boolean {
 export function markAdvanceOffered(levelIndex: number): void {
   try {
     localStorage.setItem(KEY_OFFERED, String(levelIndex))
+  } catch {
+    // переживём
+  }
+}
+
+// Показывали ли уже поздравление с прохождением финала (чтобы не всплывало каждый
+// раз). Сбрасывается вместе с прогрессом.
+export function isFreedomCelebrated(): boolean {
+  try {
+    return localStorage.getItem(KEY_FREEDOM) === '1'
+  } catch {
+    return false
+  }
+}
+
+export function markFreedomCelebrated(): void {
+  try {
+    localStorage.setItem(KEY_FREEDOM, '1')
   } catch {
     // переживём
   }
@@ -135,21 +155,13 @@ export interface LevelStatus {
 // нужно level.holdDays чистых дней подряд; допускается один сорванный день
 // (предупреждение), второй срыв обнуляет серию и возвращает шанс новой серии.
 // Сегодняшний день не оцениваем — он ещё не закрыт.
-export function evaluateLevel(
-  events: HabitEvent[],
-  level: Level,
-  from: number,
-  now: number,
-  perDay?: Map<string, number>,
-): LevelStatus {
-  const isLast = level.level >= LEVEL_COUNT - 1
-  if (isLast) return { passed: false, cleanStreak: 0, chanceSpent: false, isLast }
-
-  const bad = violatedDays(events, level, perDay)
+// Серия чистых дней подряд в окне [from … вчера] (сегодня ещё не закрыт). Один
+// сорванный день прощается (предупреждение, серия сохраняется), второй — обнуляет
+// серию и возвращает шанс. `bad` — множество провальных дней по правилу уровня.
+function cleanDayStreak(bad: Set<string>, from: number, now: number): { streak: number; chanceSpent: boolean } {
   const end = startOfDay(now)
   end.setDate(end.getDate() - 1) // вчера — последний завершённый день
   const cur = startOfDay(from)
-
   let streak = 0
   let chanceSpent = false
   while (cur <= end) {
@@ -163,7 +175,32 @@ export function evaluateLevel(
     }
     cur.setDate(cur.getDate() + 1) // безопасно к переходам летнего времени
   }
+  return { streak, chanceSpent }
+}
+
+export function evaluateLevel(
+  events: HabitEvent[],
+  level: Level,
+  from: number,
+  now: number,
+  perDay?: Map<string, number>,
+): LevelStatus {
+  const isLast = level.level >= LEVEL_COUNT - 1
+  if (isLast) return { passed: false, cleanStreak: 0, chanceSpent: false, isLast }
+
+  const bad = violatedDays(events, level, perDay)
+  const { streak, chanceSpent } = cleanDayStreak(bad, from, now)
   return { passed: streak >= level.holdDays, cleanStreak: streak, chanceSpent, isLast }
+}
+
+// Пройден ли финальный уровень «Свобода» = holdDays чистых дней (0 сигарет) подряд.
+// Отдельно от evaluateLevel: тот для финала всегда passed=false (перехода дальше нет),
+// а здесь проверяем именно ЗАВЕРШЕНИЕ программы — для поздравительного окна.
+export function isFreedomAchieved(events: HabitEvent[], now: Date = new Date()): boolean {
+  const level = LEVELS[LEVEL_COUNT - 1]
+  const bad = violatedDays(events, level) // maxPerDay=0 → любой день с отметкой провален
+  const { streak } = cleanDayStreak(bad, levelWindowStart(events, now.getTime()), now.getTime())
+  return streak >= level.holdDays
 }
 
 // Точка отсчёта окна прохождения: дата начала текущего уровня из хранилища, а для

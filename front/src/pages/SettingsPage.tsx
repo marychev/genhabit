@@ -24,10 +24,18 @@ export default function SettingsPage() {
   const level = progress.level
 
   // Экспорт: собираем бэкап (история + уровень) и отдаём файлом на скачивание.
+  // На Android это открывает системный лист «Поделиться»; отмену листа игнорируем,
+  // остальные ошибки показываем, чтобы сбой не был молчаливым (как было раньше).
   const exportData = async () => {
     const events = await eventsRepo.list()
     const backup = buildBackup(events, getLevelIndex(), new Date().toISOString())
-    downloadFile(`genhabit-backup-${dateKey(new Date())}.json`, JSON.stringify(backup, null, 2))
+    try {
+      await downloadFile(`genhabit-backup-${dateKey(new Date())}.json`, JSON.stringify(backup, null, 2))
+    } catch (err) {
+      const msg = (err as Error).message ?? ''
+      if (/cancel/i.test(msg)) return // пользователь закрыл лист «Поделиться»
+      window.alert(`Не удалось сохранить бэкап: ${msg || 'неизвестная ошибка'}`)
+    }
   }
 
   // Импорт: читаем файл, валидируем, с подтверждением ЗАМЕНЯЕМ текущие данные.

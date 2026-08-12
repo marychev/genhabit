@@ -61,7 +61,19 @@
       "WebFetch(domain:apps.apple.com)",
       "PowerShell(wsl -d Ubuntu bash -lc \"cd /home/GenHabit/front && npm run -s build 2>&1 | tail -12\")",
       "PowerShell(wsl -d Ubuntu bash -lc \"cd /home/GenHabit/front && npx vitest run 2>&1 | tail -18\")",
-      "PowerShell(wsl -d Ubuntu bash -lc \"cd /home/GenHabit/front && npm run -s build 2>&1 | tail -8 && echo '---tests---' && npx vitest run 2>&1 | tail -6\")"
+      "PowerShell(wsl -d Ubuntu bash -lc \"cd /home/GenHabit/front && npm run -s build 2>&1 | tail -8 && echo '---tests---' && npx vitest run 2>&1 | tail -6\")",
+      "PowerShell(wsl -d Ubuntu bash -lc \"cd /home/GenHabit/front && npm run -s build 2>&1 | tail -6\")",
+      "PowerShell(wsl -d Ubuntu bash -lc \"echo '--- JAVA_HOME:' \\\\$JAVA_HOME; echo '--- which java:'; which java 2>/dev/null; echo '--- find keytool:'; find / -name keytool -type f 2>/dev/null | head; echo '--- android studio jbr:'; ls -d /opt/android-studio/jbr/bin 2>/dev/null /snap/android-studio/current/android-studio/jbr/bin 2>/dev/null ~/android-studio/jbr/bin 2>/dev/null\")",
+      "Bash(cd \"\\\\\\\\wsl.localhost\\\\Ubuntu\\\\home\\\\GenHabit\")",
+      "Bash(rm -f find-keytool.sh)",
+      "Bash(cd \"\\\\\\\\wsl.localhost\\\\Ubuntu\\\\home\\\\GenHabit/front/android\")",
+      "Bash(npm install *)",
+      "Bash(wsl -e bash -lc 'which node npm; node -v; npm -v')",
+      "Bash(wsl -e bash -lc 'cd /home/GenHabit/front && npm install @capacitor/filesystem@^6 @capacitor/share@^6 2>&1 | tail -n 15')",
+      "Bash(wsl -e bash -lc 'cd /home/GenHabit/front && npx cap sync android 2>&1 | tail -n 25')",
+      "Bash(wsl -e bash -lc 'cd /home/GenHabit/front && npm run build 2>&1 | tail -n 30')",
+      "Bash(wsl -e bash -lc 'cd /home/GenHabit/front && for f in tsconfig*.json vite.config.*; do echo \"=== $f ===\"; cat \"$f\" 2>/dev/null; done')",
+      "Bash(wsl -e bash -lc 'cd /home/GenHabit/front && npm run build 2>&1 | tail -n 6 && echo \"===TEST===\" && npm test 2>&1 | tail -n 12')"
     ],
     "additionalDirectories": [
       "\\\\wsl.localhost\\Ubuntu\\tmp"

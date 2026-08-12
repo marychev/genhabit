@@ -1,10 +1,18 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Screen, Topbar, LevelHeader, ClockButton, Menu, Modal, Material, Button, HintModal } from '../components'
 import { useEvents } from '../hooks/useEvents'
 import { useNow } from '../hooks/useNow'
 import { useCooldown } from '../hooks/useCooldown'
-import { getCurrentLevel, levelStatus, isAdvanceOffered, markAdvanceOffered } from '../data/progress'
+import {
+  getCurrentLevel,
+  levelStatus,
+  isAdvanceOffered,
+  markAdvanceOffered,
+  isFreedomAchieved,
+  isFreedomCelebrated,
+  markFreedomCelebrated,
+} from '../data/progress'
 import { isOnboarded, markOnboarded } from '../data/onboarding'
 import { dateKey, hhmm } from '../data/time'
 import { formatElapsed } from '../data/duration'
@@ -36,6 +44,21 @@ export default function MainScreen() {
   const goToLevels = () => {
     markAdvanceOffered(level.level)
     navigate('/levels')
+  }
+
+  // Финал программы: на уровне «Свобода» выдержали нужные дни без сигарет.
+  // Поздравление всплывает само (его достигают воздержанием, а не нажатием кнопки).
+  const freedomAchieved = useMemo(
+    () => status.isLast && isFreedomAchieved(events, now),
+    [status.isLast, events, dateKey(now)], // eslint-disable-line react-hooks/exhaustive-deps
+  )
+  const [freedom, setFreedom] = useState(false)
+  useEffect(() => {
+    if (freedomAchieved && !isFreedomCelebrated()) setFreedom(true)
+  }, [freedomAchieved])
+  const celebrateFreedom = () => {
+    markFreedomCelebrated()
+    setFreedom(false)
   }
 
   // Отметка действия: фиксируем крестик, показываем «Прошло 0 минут» и через
@@ -142,6 +165,15 @@ export default function MainScreen() {
         text={`Вы удержали «${level.title}» нужное число дней подряд. Можно перейти на следующий — выберите его на странице уровней.`}
         actionLabel="Перейти к уровням"
         onAction={goToLevels}
+      />
+
+      <HintModal
+        open={freedom}
+        onClose={celebrateFreedom}
+        title="Готово! Вы свободны 🎉"
+        text="Вы выдержали нужное число дней без единой сигареты. Привычка побеждена — и это полностью ваша заслуга. Поздравляем со свободой!"
+        actionLabel="Ура!"
+        onAction={celebrateFreedom}
       />
 
       <Modal
