@@ -62,17 +62,22 @@ export default function HistoryPage() {
               >
                 <div className={`date${day.isToday ? ' today' : ''}`}>{day.label}</div>
                 <div className="track">
-                  {day.hours.map((state, h) => (
-                    <span
-                      key={h}
-                      className={`hour hour--${state}${state === 'marked' ? ' crossmark' : ''}`}
-                      title={`${pad2(h)}:00${day.counts[h] > 1 ? ` — ${day.counts[h]}` : ''}`}
-                    >
-                      {state === 'marked' && day.counts[h] > 1 && (
-                        <span className="hour__count count-badge">{day.counts[h]}</span>
-                      )}
-                    </span>
-                  ))}
+                  {day.hours.map((state, h) => {
+                    // Крестик подчёркиваем, если у любой отметки часа есть комментарий.
+                    const noted = state === 'marked' && day.eventsByHour[h].some((e) => e.note)
+                    return (
+                      <span
+                        key={h}
+                        className={`hour hour--${state}${state === 'marked' ? ' crossmark' : ''}${noted ? ' hour--noted' : ''}`}
+                        title={`${pad2(h)}:00${day.counts[h] > 1 ? ` — ${day.counts[h]}` : ''}`}
+                      >
+                        {noted && <span className="hour__underline" aria-hidden />}
+                        {state === 'marked' && day.counts[h] > 1 && (
+                          <span className="hour__count count-badge">{day.counts[h]}</span>
+                        )}
+                      </span>
+                    )
+                  })}
                 </div>
               </button>
             ))}
