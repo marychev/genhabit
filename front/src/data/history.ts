@@ -4,8 +4,8 @@
 
 import type { HabitEvent } from './events'
 import type { Level } from './levels'
-import { violatedDays } from './progress'
-import { dateKey, pad2 } from './time'
+import { violatedDays, firstEventTime } from './progress'
+import { dateKey, pad2, startOfDay } from './time'
 
 export type HourState = 'marked' | 'past' | 'future'
 
@@ -28,13 +28,6 @@ function sameDay(a: Date, b: Date): boolean {
     a.getMonth() === b.getMonth() &&
     a.getDate() === b.getDate()
   )
-}
-
-// Начало дня (00:00) для date.
-function startOfDay(date: Date): Date {
-  const d = new Date(date)
-  d.setHours(0, 0, 0, 0)
-  return d
 }
 
 // Ключ «день#час» для сопоставления событий с ячейкой истории.
@@ -129,25 +122,17 @@ export interface HistoryWeek {
 const DAY_MS = 24 * 60 * 60 * 1000
 const FORWARD_WEEKS = 4 // сколько недель показываем вперёд, начиная с текущей
 
-// Дата самой ранней активности (или null, если событий ещё нет).
-function firstEventDate(events: HabitEvent[]): Date | null {
-  let min: Date | null = null
-  for (const e of events) {
-    const d = new Date(e.createdAt)
-    if (!min || d < min) min = d
-  }
-  return min
-}
-
-// История прогресса: начало отсчёта — день ПЕРВОЙ активности (или сегодня, если
-// активностей ещё нет), поэтому смена суток не «теряет» прошлые дни. Вперёд
-// показываем FORWARD_WEEKS недель от текущей — пустой календарь-план.
+// История прогресса: начало отсчёта — уже вычисленное `originStart` (см.
+// getOriginStart: самое раннее из первой активности и якоря стажа «до установки»),
+// а без него — день первой активности или сегодня. Смена суток не «теряет» прошлые
+// дни. Вперёд показываем FORWARD_WEEKS недель от текущей — пустой календарь-план.
 export function buildHistory(
   events: HabitEvent[] = [],
   now: Date = new Date(),
   level?: Level,
+  originStart: number | null = null, // готовое начало отсчёта (мс); null — от первой активности
 ): HistoryWeek[] {
-  const origin = startOfDay(firstEventDate(events) ?? now)
+  const origin = startOfDay(originStart ?? firstEventTime(events) ?? now.getTime())
   const groups = groupByHour(events)
   const violated = level ? violatedDays(events, level) : new Set<string>()
 

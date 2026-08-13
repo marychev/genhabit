@@ -15,6 +15,14 @@ export function dateKey(d: Date): string {
   return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`
 }
 
+// Начало суток (00:00) локально — из Date или ms-метки. Общий помощник для
+// истории и прогресса (раньше дублировался в history.ts и progress.ts).
+export function startOfDay(d: Date | number): Date {
+  const out = new Date(d)
+  out.setHours(0, 0, 0, 0)
+  return out
+}
+
 const MONTHS_GEN = [
   'января', 'февраля', 'марта', 'апреля', 'мая', 'июня',
   'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря',

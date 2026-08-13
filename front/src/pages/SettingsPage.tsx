@@ -1,10 +1,10 @@
-import { useMemo, useState } from 'react'
+import { useReducer, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Screen, Topbar, Menu } from '../components'
 import { dateKey } from '../data/time'
 import { eventsRepo } from '../data/events'
 import { resetOnboarding } from '../data/onboarding'
-import { getLevelProgress, getLevelIndex, setLevelIndex, resetLevel } from '../data/progress'
+import { getLevelProgress, getLevelIndex, setLevelIndex, resetLevel, addDayBefore } from '../data/progress'
 import { days } from '../data/plural'
 import { buildBackup, parseBackup } from '../data/backup'
 import { downloadFile, pickTextFile } from '../platform/backup'
@@ -19,8 +19,11 @@ export default function SettingsPage() {
   const { lastEvent, events } = useEvents()
   const lastDate = lastEvent ? new Date(lastEvent.createdAt) : null
   const [menu, setMenu] = useState(false)
+  // Якорь «дней До» живёт в localStorage, а не в событиях — после его сдвига дёргаем
+  // перерисовку вручную, чтобы сводка прогресса пересобралась, не уходя со страницы.
+  const [, refresh] = useReducer((n: number) => n + 1, 0)
   // Сводка прогресса по текущему уровню: можно ли перейти, серия, сколько осталось.
-  const progress = useMemo(() => getLevelProgress(events), [events])
+  const progress = getLevelProgress(events)
   const level = progress.level
 
   // Экспорт: собираем бэкап (история + уровень) и отдаём файлом на скачивание.
@@ -55,6 +58,14 @@ export default function SettingsPage() {
     await eventsRepo.replaceAll(parsed.events)
     if (parsed.level != null) setLevelIndex(parsed.level)
     navigate('/')
+  }
+
+  // Пустой день «До»: приложение установили позже, а стаж уже есть — добавляем
+  // чистый день в начало отсчёта (пустой день впереди истории + серия +1 день).
+  // Нужна неделя — жмём несколько раз.
+  const handleAddDayBefore = () => {
+    addDayBefore(events)
+    refresh() // пересобрать сводку прогресса; история подхватит при заходе
   }
 
   // Сброс прогресса: удаляем все отметки, уровень и флаги онбординга, на старт.
@@ -119,6 +130,12 @@ export default function SettingsPage() {
 
       <div className="set-section-title">Данные</div>
       <div className="set-panel">
+        <button type="button" className="set-row set-row--button" onClick={handleAddDayBefore}>
+          <div className="set-row__main">
+            <div className="set-row__title">Добавить пустой день «До»</div>
+            <div className="set-row__sub">Учесть дни, что держались до установки · +1 день за нажатие</div>
+          </div>
+        </button>
         <button type="button" className="set-row set-row--button" onClick={() => void exportData()}>
           <div className="set-row__main">
             <div className="set-row__title">Экспорт истории</div>

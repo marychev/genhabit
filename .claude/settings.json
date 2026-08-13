@@ -73,7 +73,11 @@
       "Bash(wsl -e bash -lc 'cd /home/GenHabit/front && npx cap sync android 2>&1 | tail -n 25')",
       "Bash(wsl -e bash -lc 'cd /home/GenHabit/front && npm run build 2>&1 | tail -n 30')",
       "Bash(wsl -e bash -lc 'cd /home/GenHabit/front && for f in tsconfig*.json vite.config.*; do echo \"=== $f ===\"; cat \"$f\" 2>/dev/null; done')",
-      "Bash(wsl -e bash -lc 'cd /home/GenHabit/front && npm run build 2>&1 | tail -n 6 && echo \"===TEST===\" && npm test 2>&1 | tail -n 12')"
+      "Bash(wsl -e bash -lc 'cd /home/GenHabit/front && npm run build 2>&1 | tail -n 6 && echo \"===TEST===\" && npm test 2>&1 | tail -n 12')",
+      "Bash(npx tsc *)",
+      "Bash(npx vitest *)",
+      "PowerShell(wsl -e bash -lc \"cd /home/GenHabit/front && npx vitest run src/data/history.test.ts src/data/progress.test.ts 2>&1 | tail -40\")",
+      "PowerShell(wsl -e bash -lc \"cd /home/GenHabit/front && npx tsc --noEmit 2>&1 | tail -30\")"
     ],
     "additionalDirectories": [
       "\\\\wsl.localhost\\Ubuntu\\tmp"

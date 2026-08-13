@@ -68,7 +68,7 @@ const NAV: NavItem[] = [
   { title: 'Настройки', sub: 'Промежуток, уведомления', to: '/settings', icon: IC.settings },
 ]
 
-const MORE: NavItem[] = [{ title: 'О приложении', to: '/', icon: IC.info }]
+const MORE: NavItem[] = [{ title: 'О приложении', to: '/welcome', icon: IC.info }]
 
 // Боковое меню-«шторка»: статус уровня + навигация. Открывается из Topbar.
 // Ведёт себя как модалка: портал, закрытие по Esc / клику по фону, блокировка скролла.

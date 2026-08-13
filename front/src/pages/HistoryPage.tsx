@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Screen, Topbar, LevelHeader, ClockButton, Menu, HintModal } from '../components'
 import { buildHistory } from '../data/history'
-import { getCurrentLevel } from '../data/progress'
+import { getCurrentLevel, getOriginStart } from '../data/progress'
 import { pad2 } from '../data/time'
 import { isOnboarded, markOnboarded } from '../data/onboarding'
 import { useEvents } from '../hooks/useEvents'
@@ -15,7 +15,10 @@ export default function HistoryPage() {
   const { lastEvent, events } = useEvents()
   const level = getCurrentLevel()
   // Провальные дни красим по правилу текущего уровня (промежуток + лимит).
-  const weeks = useMemo(() => buildHistory(events, new Date(), level), [events, level])
+  const weeks = useMemo(
+    () => buildHistory(events, new Date(), level, getOriginStart(events)),
+    [events, level],
+  )
   const lastDate = lastEvent ? new Date(lastEvent.createdAt) : null
   const navigate = useNavigate()
 

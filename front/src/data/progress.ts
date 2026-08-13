@@ -4,12 +4,13 @@
 // когда выполнено правило уровня (см. evaluateLevel / levelStatus).
 import { LEVELS, LEVEL_COUNT, type Level } from './levels'
 import type { HabitEvent } from './events'
-import { dateKey } from './time'
+import { dateKey, startOfDay } from './time'
 
 const KEY = 'genhabit.level'
 const KEY_START = 'genhabit.level.startedAt' // ISO-дата начала текущего уровня
 const KEY_OFFERED = 'genhabit.level.advanceOffered' // индекс уровня, для которого уже показали окно перехода
 const KEY_FREEDOM = 'genhabit.freedom.celebrated' // поздравление с прохождением финала уже показано
+const KEY_ORIGIN = 'genhabit.origin' // якорь начала отсчёта (ISO, 00:00) — учёт стажа до установки
 
 function clampIndex(n: number): number {
   if (!Number.isFinite(n)) return 0
@@ -59,8 +60,41 @@ export function resetLevel(): void {
     localStorage.removeItem(KEY_START)
     localStorage.removeItem(KEY_OFFERED)
     localStorage.removeItem(KEY_FREEDOM)
+    localStorage.removeItem(KEY_ORIGIN)
   } catch {
     // переживём
+  }
+}
+
+// Якорь начала отсчёта (ms, 00:00) или null. Это АБСОЛЮТНАЯ дата — учёт стажа
+// «до установки». В отличие от относительного сдвига, она не «уползает», когда
+// добавленный день заполняют отметками (его дата становится первой активностью).
+function getOriginAnchor(): number | null {
+  try {
+    const raw = localStorage.getItem(KEY_ORIGIN)
+    if (raw == null) return null
+    const t = new Date(raw).getTime()
+    return Number.isFinite(t) ? t : null
+  } catch {
+    return null
+  }
+}
+
+// Эффективное начало отсчёта: самое раннее из якоря и первой активности
+// (иначе — сегодня). Общая точка отсчёта для истории и серии чистых дней.
+export function getOriginStart(events: HabitEvent[], now: number = Date.now()): number {
+  const earliest = Math.min(getOriginAnchor() ?? Infinity, firstEventTime(events) ?? Infinity)
+  return startOfDay(Number.isFinite(earliest) ? earliest : now).getTime()
+}
+
+// Добавить один пустой день «До»: сдвигает якорь начала на день назад от текущего
+// начала отсчёта и фиксирует его абсолютной датой. Нужна неделя — жмём несколько раз.
+export function addDayBefore(events: HabitEvent[], now: number = Date.now()): void {
+  const prev = shiftDaysBack(getOriginStart(events, now), 1)
+  try {
+    localStorage.setItem(KEY_ORIGIN, new Date(prev).toISOString())
+  } catch {
+    // хранилище недоступно — переживём
   }
 }
 
@@ -102,14 +136,18 @@ export function markFreedomCelebrated(): void {
   }
 }
 
-// Начало суток (00:00) для метки времени — локально.
-function startOfDay(t: number): Date {
+// Сдвинуть метку на `days` суток назад (через календарь — устойчиво к переходам
+// летнего времени, в отличие от вычитания фиксированных миллисекунд).
+function shiftDaysBack(t: number, days: number): number {
+  if (days <= 0) return t
   const d = new Date(t)
-  d.setHours(0, 0, 0, 0)
-  return d
+  d.setDate(d.getDate() - days)
+  return d.getTime()
 }
 
-function firstEventTime(events: HabitEvent[]): number | null {
+// Время самой ранней активности (ms) или null. Общий помощник — используется и
+// историей (для точки отсчёта календаря), не только прогрессом.
+export function firstEventTime(events: HabitEvent[]): number | null {
   let min: number | null = null
   for (const e of events) {
     const t = new Date(e.createdAt).getTime()
@@ -199,7 +237,9 @@ export function evaluateLevel(
 // «Старта» (даты ещё нет) — день первой активности. Общая для levelStatus и перескока.
 function levelWindowStart(events: HabitEvent[], now: number): number {
   const started = getLevelStartedAt()
-  return started != null ? new Date(started).getTime() : firstEventTime(events) ?? now
+  if (started != null) return new Date(started).getTime()
+  // «Старт»: отсчёт от эффективного начала (первая активность или якорь «дней До»).
+  return getOriginStart(events, now)
 }
 
 // Статус текущего уровня для UI.
