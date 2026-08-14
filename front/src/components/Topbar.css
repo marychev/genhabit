@@ -27,6 +27,32 @@
   color: var(--accent);
 }
 
+/* Правый кластер: ссылка «повысить уровень» (если доступно) + меню. */
+.topbar__right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Ссылка-бейдж «Уровень ↑» — видна, когда условие уровня выполнено. Ведёт на /levels. */
+.level-up {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--accent);
+  background: var(--accent-weak);
+  border: 1px solid var(--accent);
+  text-decoration: none;
+}
+.level-up:hover {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
 /* кнопка-меню: базовый вид из общего .icon-btn (global.css), тут размер и «бургер» */
 .menu-btn {
   width: 44px;

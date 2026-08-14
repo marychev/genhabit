@@ -64,9 +64,9 @@ ps:
 clean:
 	$(COMPOSE) down -v
 
-## apk: собрать debug-APK для Android (Capacitor + Gradle в Docker) -> mobile/GenHabit-debug.apk
-.PHONY: apk
-apk:
+## apk-debug: собрать debug-APK для Android (Capacitor + Gradle в Docker) -> mobile/GenHabit-debug.apk
+.PHONY: apk-debug
+apk-debug:
 	bash mobile/build-apk.sh
 
 ## keystore: создать постоянный release-ключ подписи (один раз; keytool в Docker)

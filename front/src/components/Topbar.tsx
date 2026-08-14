@@ -1,6 +1,9 @@
+import { useMemo } from 'react'
+import { Link } from 'react-router-dom'
 import { exitApp } from '../platform/app'
-import { getCurrentLevel } from '../data/progress'
+import { getCurrentLevel, levelStatus } from '../data/progress'
 import { hhmm } from '../data/time'
+import { useEvents } from '../hooks/useEvents'
 import './Topbar.css'
 
 interface TopbarProps {
@@ -14,8 +17,14 @@ interface TopbarProps {
 // считаются здесь один раз (а не дублируются на каждой странице).
 // «Следующий в» = прошлый раз + Промежуток текущего уровня (level.intervalMs).
 export default function Topbar({ lastDate, onMenu, onBack }: TopbarProps) {
+  const level = getCurrentLevel()
   const lastAt = lastDate ? hhmm(lastDate) : '—'
-  const nextAt = lastDate ? hhmm(new Date(lastDate.getTime() + getCurrentLevel().intervalMs)) : '—'
+  const nextAt = lastDate ? hhmm(new Date(lastDate.getTime() + level.intervalMs)) : '—'
+  // Условие уровня выполнено — показываем в шапке ссылку «повысить уровень».
+  // Считаем здесь (а не прокидываем пропом через 7 страниц): флаг меняется лишь на
+  // границе суток и при смене уровня, а шапка перемонтируется на каждой навигации.
+  const { events } = useEvents()
+  const canAdvance = useMemo(() => levelStatus(events, level).passed, [events, level])
   // Левая кнопка: «назад» (если задан onBack) или «закрыть приложение».
   const back = !!onBack
   return (
@@ -47,11 +56,18 @@ export default function Topbar({ lastDate, onMenu, onBack }: TopbarProps) {
           Следующий в: <b>{nextAt}</b>
         </span>
       </div>
-      <button className="icon-btn menu-btn" type="button" aria-label="Меню" onClick={onMenu}>
-        <span />
-        <span />
-        <span />
-      </button>
+      <div className="topbar__right">
+        {canAdvance && (
+          <Link className="level-up" to="/levels" title="Условие уровня выполнено — можно перейти дальше">
+            Уровень ↑
+          </Link>
+        )}
+        <button className="icon-btn menu-btn" type="button" aria-label="Меню" onClick={onMenu}>
+          <span />
+          <span />
+          <span />
+        </button>
+      </div>
     </header>
   )
 }

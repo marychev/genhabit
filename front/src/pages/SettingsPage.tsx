@@ -166,7 +166,7 @@ export default function SettingsPage() {
         </a>
       </div>
 
-      <p className="set-version">GenHabit · версия 0.1</p>
+      <p className="set-version">GenHabit · версия 0.0.2</p>
 
       <Menu open={menu} onClose={() => setMenu(false)} />
     </Screen>

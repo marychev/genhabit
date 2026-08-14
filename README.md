@@ -44,7 +44,7 @@ cd front && npm install && npm run dev
 
 Нужно только: **Docker** и **Node 20+**.
 
-Цепочка (запускается одной командой `make apk`, скрипт [mobile/build-apk.sh](mobile/build-apk.sh)):
+Цепочка (запускается одной командой `make apk-debug`, скрипт [mobile/build-apk.sh](mobile/build-apk.sh)):
 
 1. `npm run build` в `front/` → продакшн-сборка web в `front/dist/`.
 2. `npx cap sync android` → копирует `dist/` в `front/android/app/src/main/assets/public`
@@ -58,7 +58,7 @@ cd front && npm install && npm run dev
 ### Запуск
 
 ```bash
-make apk
+make apk-debug
 # или напрямую:
 bash mobile/build-apk.sh
 ```
@@ -77,7 +77,7 @@ appId — `com.genhabit.app`, настройки — в [front/capacitor.config.
 
 ### После изменений в коде
 
-Просто снова `make apk` — шаги 1–2 пересоберут фронт и синхронизируют его в нативный проект.
+Просто снова `make apk-debug` — шаги 1–2 пересоберут фронт и синхронизируют его в нативный проект.
 Отдельно `front/android/` пересоздавать не нужно (он уже сгенерирован и закоммичен).
 
 ## Структура

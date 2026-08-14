@@ -8,7 +8,7 @@ JDK 17 + Android SDK) — локально ставить JDK/Android SDK **не
 ## Почему «при установке просят удалить»
 
 Android ставит обновление поверх, только если новый APK подписан **тем же
-ключом**, что установленный. Debug-сборки (`make apk`) подписываются авто-ключом,
+ключом**, что установленный. Debug-сборки (`make apk-debug`) подписываются авто-ключом,
 который непостоянен. Поэтому нужен **один постоянный release-ключ**, которым
 подписываются все релизы (`make apk-release`).
 
@@ -25,6 +25,9 @@ make keystore
 Запустит `keytool` внутри Docker-образа (локальный JDK не нужен), задаст пароль и
 пару вопросов (имя/организация — любые). Ключ появится в
 `front/android/genhabit-release.keystore` и **игнорируется git**.
+
+Затем `front\package.json` - `version`
+
 
 ### 2. Прописать пароли
 
@@ -50,7 +53,7 @@ Gradle читает их в [`app/build.gradle`](app/build.gradle); если ф�
 ## Сборка
 
 ```bash
-make apk           # debug-APK  -> mobile/GenHabit-debug.apk (для быстрой проверки)
+make apk-debug     # debug-APK  -> mobile/GenHabit-debug.apk (для быстрой проверки)
 make apk-release   # ПОДПИСАННЫЙ release-APK -> mobile/GenHabit-release.apk
 ```
 
@@ -68,13 +71,13 @@ Gradle в контейнере. `make apk-release` требует ключ из 
 
 ---
 
-## Каждый следующий релиз
+## ⚠️ Каждый следующий релиз
 
 Перед сборкой поднять версию в [`app/build.gradle`](app/build.gradle) → `defaultConfig`:
 
 ```gradle
 versionCode 2      // +1 на каждый релиз — ОБЯЗАТЕЛЬНО, иначе обновление не пройдёт
-versionName "1.1"  // человекочитаемая версия
+versionName "0.0.2" // человекочитаемая версия
 ```
 
 Затем `make apk-release`. Держи `versionName` в синхроне с версией в UI

@@ -77,7 +77,15 @@
       "Bash(npx tsc *)",
       "Bash(npx vitest *)",
       "PowerShell(wsl -e bash -lc \"cd /home/GenHabit/front && npx vitest run src/data/history.test.ts src/data/progress.test.ts 2>&1 | tail -40\")",
-      "PowerShell(wsl -e bash -lc \"cd /home/GenHabit/front && npx tsc --noEmit 2>&1 | tail -30\")"
+      "PowerShell(wsl -e bash -lc \"cd /home/GenHabit/front && npx tsc --noEmit 2>&1 | tail -30\")",
+      "PowerShell(wsl -e bash -lc \"cd /home/GenHabit && make -n apk-debug 2>&1 | head -5\")",
+      "PowerShell(wsl -e bash -lc \"cd /home/GenHabit/front && npx tsc --noEmit 2>&1 | tail -20\")",
+      "Bash(cd \"//wsl.localhost/Ubuntu/home/GenHabit\" && sed -n '44,52p' mobile/build-apk-release.sh | cat -A)",
+      "Bash(cp front/android/app/build/outputs/apk/release/app-release.apk mobile/GenHabit-release.apk)",
+      "Bash(cd \"//wsl.localhost/Ubuntu/home/GenHabit/front\" && echo \"=== tsconfig files ===\" && ls tsconfig*.json && echo \"=== capacitor.config ===\" && cat capacitor.config.json && echo \"=== public/ ===\" && ls -la public 2>/dev/null && echo \"=== .gitignore \\(front\\) ===\" && cat .gitignore 2>/dev/null)",
+      "Bash(cd \"//wsl.localhost/Ubuntu/home/GenHabit/front\" && echo \"=== tsconfig.json ===\" && cat tsconfig.json && echo \"=== dist tree ===\" && ls -R dist 2>/dev/null | head -40 && echo \"=== public/logos ===\" && ls -la public/logos)",
+      "Bash(unzip -l mobile/GenHabit-release.apk)",
+      "Bash(grep -Ei \"\\\\.map|\\\\.test|\\\\.ts$|node_modules|\\\\.workspace|/temp/\")"
     ],
     "additionalDirectories": [
       "\\\\wsl.localhost\\Ubuntu\\tmp"
